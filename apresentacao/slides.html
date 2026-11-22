@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Defesa TCC — Impacto da Inadequação da Formação Docente em Física no ENEM 2024</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap');
+
+  :root {
+    --bg-dark: #14171C;
+    --bg-light: #FAF9F6;
+    --card-bg: #F1EFEA;
+    --divider: #E6E3DC;
+    --text-dark: #16181D;
+    --text-body: #3A404A;
+    --text-muted: #6B7280;
+    /* 1 cor exclusiva + subtom de apoio para cada grupo de slides */
+    --accent-1: #C84B25;      /* Grupo 1 (Ato 1 - O Problema): Laranja / Terracota */
+    --accent-1-dark: #9A3412;
+    --accent-2: #1D4ED8;      /* Grupo 2 (Ato 2 - Método): Azul */
+    --accent-2-dark: #1E3A8A;
+    --accent-3: #6D28D9;      /* Grupo 3 (Ato 3 - Resultados): Roxo / Índigo */
+    --accent-3-dark: #4C1D95;
+    --accent-4: #1B7A43;      /* Grupo 4 (Ato 4 - Conclusão): Verde */
+    --accent-4-dark: #14532D;
+    --slate: #4B5568;         /* Apêndice de Banca (A1–A5): Ardósia */
+    --slate-dark: #334155;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #222; -webkit-font-smoothing: antialiased; }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    position: relative;
+    overflow: hidden;
+    padding: 36px 48px 26px;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+  }
+  .slide.dark { background: var(--bg-dark); color: #F5F5F2; }
+
+  /* Cabeçalho Editorial */
+  .ed-header { margin-bottom: 18px; flex-shrink: 0; }
+  .ed-kicker {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.9px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .ed-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .ed-title {
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 29px; font-weight: 900; line-height: 1.2;
+    letter-spacing: -0.4px; color: var(--text-dark);
+  }
+
+  /* Corpo Principal e Rodapé */
+  .ed-body {
+    flex: 1; min-height: 0;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .slide-footer {
+    margin-top: auto; padding-top: 10px;
+    border-top: 1px solid var(--divider);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--text-muted); font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  /* Grid Assimétrico para Gráficos */
+  .split { display: grid; gap: 28px; align-items: center; flex: 1; min-height: 0; }
+  .split-36 { grid-template-columns: 36% 1fr; }
+  .split-38 { grid-template-columns: 38% 1fr; }
+  .split-40 { grid-template-columns: 40% 1fr; }
+  .split-50 { grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+  .chart-wrap {
+    display: flex; align-items: center; justify-content: center;
+    height: 100%; max-height: 486px; min-height: 0;
+  }
+  .chart-wrap img {
+    max-width: 100%; max-height: 480px; width: auto; height: auto;
+    object-fit: contain; display: block;
+  }
+
+  /* Cards, KPIs e Tradução Humana */
+  .ed-card { background: var(--card-bg); border-radius: 12px; padding: 20px 24px; }
+  .kpi-stack { display: flex; flex-direction: column; gap: 14px; }
+  .kpi-item { background: var(--card-bg); border-radius: 12px; padding: 16px 20px; }
+  .kpi-num {
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 38px; font-weight: 900; line-height: 1.08; margin-bottom: 4px;
+  }
+  .kpi-label { font-size: 14.5px; color: var(--text-body); line-height: 1.38; }
+
+  .human-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent-1);
+    border-radius: 0 12px 12px 0;
+    padding: 15px 18px;
+  }
+  .human-tag {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.9px;
+    text-transform: uppercase; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .human-box p, .human-box li { font-size: 14.5px; color: var(--text-dark); line-height: 1.44; }
+  .human-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .human-box li strong { font-weight: 700; }
+
+  /* Fluxo com Setas e Colunas */
+  .flow-row { display: flex; align-items: stretch; justify-content: space-between; gap: 14px; }
+  .flow-arrow {
+    font-size: 24px; font-weight: 800; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+
+  .ed-footer-line {
+    border-top: 1px solid var(--divider); margin-top: 22px; padding-top: 16px;
+    text-align: center; font-family: 'Merriweather', Georgia, serif;
+    font-size: 17px; font-weight: 700; line-height: 1.35;
+  }
+
+  /* Tabelas Editoriais */
+  .ed-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .ed-table th { text-align: left; padding: 11px 14px; font-weight: 700; background: transparent; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .ed-table td { padding: 12px 14px; border-bottom: 1px solid var(--divider); color: var(--text-body); line-height: 1.38; vertical-align: middle; }
+  .ed-table tbody tr:nth-child(odd) { background: var(--card-bg); }
+  .ed-table tbody tr:nth-child(even) { background: var(--bg-light); }
+
+  .ed-table-compact { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ed-table-compact th { text-align: left; padding: 8px 10px; font-weight: 700; background: transparent; font-size: 12px; }
+  .ed-table-compact td { padding: 7px 10px; border-bottom: 1px solid var(--divider); color: var(--text-body); }
+  .ed-table-compact tbody tr:nth-child(odd) { background: var(--card-bg); }
+  .ed-table-compact tbody tr:nth-child(even) { background: var(--bg-light); }
+
+  .badge {
+    display: inline-block; padding: 4px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .badge-ok { background: #DCFCE7; color: #166534; }
+  .badge-no { background: #FEE2E2; color: #991B1B; }
+
+  .color-bars { display: flex; gap: 14px; }
+  .color-bars span { width: 64px; height: 4px; border-radius: 2px; display: inline-block; }
+
+  .eq-box {
+    background: var(--bg-light); border: 1px solid var(--divider);
+    border-radius: 8px; padding: 9px 12px;
+    font-family: 'Merriweather', Georgia, serif; font-size: 13.5px;
+    color: var(--text-dark); margin-top: 6px; line-height: 1.4;
+  }
+  .eq-box sub, .eq-box sup { font-family: 'Inter', sans-serif; font-size: 10px; }
+
+  .pill-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+  .pill-stat { border-left: 3px solid var(--accent-2); padding: 4px 0 4px 14px; }
+  .pill-stat .num { font-family: 'Merriweather', Georgia, serif; font-size: 26px; font-weight: 900; color: var(--text-dark); }
+  .pill-stat .lbl { font-size: 13px; color: var(--text-body); margin-top: 2px; }
+
+  @media print { body { background: none; } .slide { margin: 0; } }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1: CAPA ESCURA ==================== -->
+<section class="slide dark" style="padding: 46px 60px 40px; justify-content: space-between;">
+  <div style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; letter-spacing: 1.1px; color: #9AA5B4; text-transform: uppercase;">
+    <span>UNIVERSIDADE DE SÃO PAULO · INSTITUTO DE FÍSICA (IFUSP) · LICENCIATURA EM FÍSICA</span>
+    <span style="text-transform: none; letter-spacing: 0.3px;">São Paulo · Novembro de 2026</span>
+  </div>
+  <div>
+    <div style="font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; color: #E05A2B; text-transform: uppercase; margin-bottom: 14px;">
+      DEFESA DE TRABALHO DE CONCLUSÃO DE CURSO
+    </div>
+    <h1 style="font-family: 'Merriweather', Georgia, serif; font-size: 46px; font-weight: 900; line-height: 1.16; letter-spacing: -0.6px; color: #FFFFFF; max-width: 1050px; margin-bottom: 22px;">
+      Impacto da Inadequação da Formação Docente no Desempenho em Física no ENEM 2024
+    </h1>
+    <p style="font-size: 19.5px; line-height: 1.5; color: #CBD2D9; max-width: 900px; margin-bottom: 32px;">
+      Evidências censitárias de 22.999 escolas e 1,17 milhão de concluintes sobre docência fora da área, bloqueio socioeconômico e Conhecimento Pedagógico do Conteúdo (PCK).
+    </p>
+    <div class="color-bars">
+      <span style="background: #E05A2B;"></span>
+      <span style="background: #3B72F0;"></span>
+      <span style="background: #8B5CF6;"></span>
+      <span style="background: #22B561;"></span>
+    </div>
+  </div>
+  <div style="border-top: 1px solid #2A303B; padding-top: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
+    <div style="display: flex; gap: 26px; font-weight: 600; color: #E2E8F0;">
+      <span style="display: flex; align-items: center; gap: 8px;"><span class="ed-dot" style="background: #E05A2B;"></span>01 O Problema (2–5)</span>
+      <span style="display: flex; align-items: center; gap: 8px;"><span class="ed-dot" style="background: #3B72F0;"></span>02 Método (6–7)</span>
+      <span style="display: flex; align-items: center; gap: 8px;"><span class="ed-dot" style="background: #8B5CF6;"></span>03 Resultados (8–12)</span>
+      <span style="display: flex; align-items: center; gap: 8px;"><span class="ed-dot" style="background: #22B561;"></span>04 Conclusão (13–15)</span>
+    </div>
+    <div style="text-align: right; color: #CBD2D9; line-height: 1.4;">
+      <strong style="color: #FFFFFF;">Caetano Passos de Alencar Filho</strong><br>
+      <span style="color: #9AA5B4; font-size: 13px;">Orientador: Prof. Livre-Docente Nilberto Heder Medina</span>
+    </div>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Bom dia/boa tarde aos membros da banca e aos presentes. Sou Caetano Passos de Alencar Filho, orientado pelo Prof. Nilberto Heder Medina no IFUSP. Hoje apresento meu TCC de Licenciatura em Física, onde investiguei em escala censitária — cruzando mais de 1,17 milhão de concluintes em 22.999 escolas brasileiras — qual é o custo real da docência fora da área sobre o aprendizado de Física no ENEM 2024, como a vulnerabilidade socioeconômica condiciona esse efeito e se essa perda é de fato específica da Física.
+
+[DEFESA / BANCA]
+- Recorte do título no LaTeX: "Impacto da Inadequação da Formação Docente no Desempenho em Física no ENEM 2024: Evidências a partir dos Microdados Censitários".
+- Estrutura da defesa: 4 Atos claros em 15 slides principais (O Problema -> Método -> Resultados traduzidos para a sala de aula -> Conclusão), seguidos de 5 Apêndices técnicos (A1 a A5) para consulta rápida na arguição.
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 2: ATO 1 - PARADOXO DSU vs AFD ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-1);">
+      <span class="ed-dot" style="background: var(--accent-1);"></span>
+      <span>ATO 1 · O PROBLEMA OCULTO (1/4)</span>
+    </div>
+    <h2 class="ed-title">Quase 10 em 10 professores têm diploma — mas 1 em 4 turmas de Física não tem físico</h2>
+  </div>
+  <div class="split split-36">
+    <div class="kpi-stack">
+      <div class="kpi-item">
+        <div class="kpi-num" style="color: var(--text-dark);">96,8%</div>
+        <div class="kpi-label"><strong>Docentes estaduais com nível superior (DSU)</strong> — aparência de meta cumprida no PNE (média nacional: 96,3%).</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num" style="color: var(--accent-1);">25,2%</div>
+        <div class="kpi-label"><strong>Turmas estaduais no AFD Grupo 3</strong> — conduzidas por licenciados de <em>outras</em> áreas (vs. apenas 6,4% na rede Federal).</div>
+      </div>
+      <div class="human-box" style="border-left-color: var(--accent-1);">
+        <div class="human-tag" style="color: var(--accent-1);">Na prática, em alunos reais</div>
+        <p><strong>~196 mil concluintes</strong> da rede estadual no ENEM 2024 tiveram Física sem licenciado na área — embora só 68,7% das turmas estaduais tenham AFD Grupo 1 (vs. 81,2% na Federal).</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <img src="assets/fig01_afd_dsu.png" alt="Composição AFD e DSU por rede de ensino">
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>02 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Nossa história começa com uma ilusão estatística. Quando olhamos o indicador oficial mais usado para monitorar a Meta 15 do PNE — o DSU, Docentes com Curso Superior — parece que o Brasil resolveu a qualificação docente: 96,8% dos professores da rede estadual têm diploma universitário, um losango quase encostado nos 100% em todas as redes.
+Mas quando abrimos o indicador de Adequação da Formação Docente (AFD) especificamente para Física, a história muda: na rede estadual — que forma 862 mil dos 1,17 milhão de concluintes da amostra — 1 em cada 4 turmas (25,2%) é dada por um professor licenciado em outra disciplina (Grupo 3), como Matemática, Biologia ou Pedagogia. Ponderado pelo tamanho das escolas, isso significa cerca de 196 mil concluintes do ENEM 2024 expostos à docência fora da área. Na rede Federal, são apenas 6,4%, com 81,2% de licenciados específicos em Física.
+
+[DEFESA / BANCA]
+- Como evitar suspeita de autorrelato dos diretores (Pergunta 4)? O diretor informa apenas CPF e turmas no Educacenso; quem classifica em Grupo 1 a 5 é o algoritmo centralizado do INEP cruzando o CPF com o Censo da Educação Superior (Nota Técnica 020/2014 e Cine Brasil 01/2021).
+- Média de G3 entre as 15.842 escolas estaduais = 25,2%; exposição ponderada pelos presentes no Dia 2 (859.584 com AFD válido) = 22,8% (~196.343 estudantes).
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 3: ATO 1 - EFEITO-PISO ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-1);">
+      <span class="ed-dot" style="background: var(--accent-1);"></span>
+      <span>ATO 1 · O COLAPSO INVISÍVEL (2/4)</span>
+    </div>
+    <h2 class="ed-title">A rede estadual trava no piso do chute: menos de 1 questão real após 3 anos de Ensino Médio</h2>
+  </div>
+  <div class="split split-38">
+    <div class="kpi-stack">
+      <div class="kpi-item">
+        <div class="kpi-num" style="color: var(--accent-1);">0,75 questão</div>
+        <div class="kpi-label"><strong>Ganho líquido estadual acima do chute</strong> em 16 itens: média de <strong>24,7%</strong> (3,95 acertos vs. 3,20 do chute aleatório de 20%).</div>
+      </div>
+      <div class="ed-card" style="padding: 16px 20px;">
+        <div style="font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.6px;">Comparação direta (em 16 questões)</div>
+        <div style="font-size: 14.5px; color: var(--text-body); line-height: 1.55;">
+          • <strong>Federal (35,1%):</strong> 5,62 acertos → <strong>+2,42</strong> reais (<strong>3,2×</strong> a estadual)<br>
+          • <strong>Privada (37,1%):</strong> 5,94 acertos → <strong>+2,74</strong> reais (<strong>3,6×</strong> a estadual)<br>
+          • <strong>1 em cada 4</strong> escolas estaduais acerta <strong>≤ 22%</strong>
+        </div>
+      </div>
+      <div class="human-box" style="border-left-color: var(--accent-1);">
+        <div class="human-tag" style="color: var(--accent-1);">Por que isso ficava escondido?</div>
+        <p>A nota oficial (<code>NU_NOTA_CN</code>) mistura 45 questões de Biologia, Química e Física: acertos em Biologia descritiva mascaram o colapso em Física.</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <img src="assets/fig02_efeito_piso.png" alt="Densidade e boxplot do acerto em Física por rede">
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>03 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Quando abrimos os microdados do ENEM 2024 questão por questão e isolamos apenas Física, o diagnóstico assusta. Em uma prova de 5 alternativas, quem chuta todas as questões acerta 20% por puro acaso — isto é, 3,20 de 16 questões. A média da rede estadual é 24,7%, o que dá 3,95 questões: descontando o acaso, sobra um ganho real de apenas 0,75 questão depois de três anos de Ensino Médio! Mais de um quarto das escolas estaduais (25,9%) está abaixo de 22%. Já nas redes Federal e Privada — que acertam 5,62 e 5,94 questões — o aprendizado real acima do chute é mais de três vezes maior. Esse colapso ficava invisível porque o escore oficial NU_NOTA_CN mistura Física com Biologia e Química na mesma nota.
+
+[DEFESA / BANCA]
+- Por que não usar a nota TRI oficial NU_NOTA_CN (Pergunta 2)? Porque ela agrega 45 itens sob unidimensionalidade, gerando viés de mascaramento disciplinar. E recalibrar TRI 3PL só com 16 itens viola Andrade, Tavares & Valle (2000), que exige 30 a 50 itens para estabilidade.
+- Testes formais de diferença entre redes: Levene W = 977,99 (p < 0,001); ANOVA de Welch F = 5.999,23 (p < 0,001); Games-Howell todos p < 0,001 (Priv-Est +12,42 p.p.; Fed-Est +10,41 p.p.).
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 4: ATO 1 - MECANISMO TEÓRICO ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-1);">
+      <span class="ed-dot" style="background: var(--accent-1);"></span>
+      <span>ATO 1 · O MECANISMO EPISTEMOLÓGICO (3/4)</span>
+    </div>
+    <h2 class="ed-title">Por que a Física quebra sem um especialista diante da lousa?</h2>
+  </div>
+  <div class="ed-body">
+    <div class="flow-row" style="gap: 18px;">
+      <div class="ed-card" style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 26px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.9px; color: var(--accent-1);">01 · CAUSA ORGANIZACIONAL</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C84B25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="22" y2="13"/><line x1="22" y1="8" x2="17" y2="13"/></svg>
+        </div>
+        <h3 style="font-family: 'Merriweather', serif; font-size: 20px; font-weight: 900; color: var(--text-dark);">Patologia Alocativa</h3>
+        <p style="font-size: 15.5px; color: var(--text-body); line-height: 1.5;"><strong>Ingersoll (2001, 2019):</strong> o <em>out-of-field teaching</em> não é só falta de diplomados; nasce da gestão de grade e rotatividade, completando horários com docentes de Matemática, Biologia ou Pedagogia.</p>
+      </div>
+
+      <div class="flow-arrow" style="color: var(--accent-1);">→</div>
+
+      <div class="ed-card" style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 26px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.9px; color: var(--accent-1);">02 · SABER INSUSTITUÍVEL</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C84B25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3 style="font-family: 'Merriweather', serif; font-size: 20px; font-weight: 900; color: var(--text-dark);">Barreira do PCK</h3>
+        <p style="font-size: 15.5px; color: var(--text-body); line-height: 1.5;"><strong>Shulman (1986) &amp; Etkina (2010):</strong> conceitos físicos desafiam o senso comum aristotélico. Superá-los exige <strong>PCK</strong> — analogias, experimentos, diagramas e múltiplas representações.</p>
+      </div>
+
+      <div class="flow-arrow" style="color: var(--accent-1);">→</div>
+
+      <div class="ed-card" style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 26px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.9px; color: var(--accent-1);">03 · REFLEXO NA PROVA</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C84B25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17l-5-5-4 4-4-4"/></svg>
+        </div>
+        <h3 style="font-family: 'Merriweather', serif; font-size: 20px; font-weight: 900; color: var(--text-dark);">Ensino <em>Plug-and-Chug</em></h3>
+        <p style="font-size: 15.5px; color: var(--text-body); line-height: 1.5;">Sem PCK específico, a aula degenera em decorar equações e substituir números. Diante de questões conceituais do ENEM, os estudantes caem nos distratores intuitivos.</p>
+      </div>
+    </div>
+
+    <div class="ed-footer-line" style="color: var(--accent-1); margin-top: 30px;">
+      Um diploma genérico ensina a manipular fórmulas ou textos — não ensina a desmontar a intuição aristotélica do senso comum.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>04 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Por que isso acontece justamente em Física? A literatura combina três peças. Primeiro, Richard Ingersoll mostra que a docência fora da área é uma patologia organizacional das redes: diretores fecham horários colocando quem tem aula vaga — matemáticos, biólogos, pedagogos. Segundo, Lee Shulman e Eugenia Etkina mostram que Física exige Conhecimento Pedagógico do Conteúdo (PCK): o aluno não chega tábula rasa, ele chega com física aristotélica na cabeça ("se anda, tem força"). Terceiro, sem esse PCK de Física, a aula vira "plug-and-chug" — decorar fórmula e substituir número. Quando o ENEM cobra interpretação de fenômeno, o aluno vai direto no distrator do senso comum.
+
+[DEFESA / BANCA]
+- Heterogeneidade do Grupo 3 (Pergunta 12): Um licenciado em Matemática sabe cálculo, mas tende ao algebrismo sem fenômeno (plug-and-chug); um biólogo tende à leitura descritiva sem modelagem. Nenhum dos dois foi formado para antecipar concepções espontâneas de Física nem orquestrar o RCM (PCK Coletivo, Pessoal e em Ação — Gess-Newsome et al., 2019).
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 5: ATO 1 - PROBLEMA E HIPÓTESES ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-1);">
+      <span class="ed-dot" style="background: var(--accent-1);"></span>
+      <span>ATO 1 · PROBLEMA DE PESQUISA E HIPÓTESES (4/4)</span>
+    </div>
+    <h2 class="ed-title">O problema de pesquisa e as três perguntas que estruturam o estudo</h2>
+  </div>
+  <div class="ed-body" style="justify-content: center; gap: 22px;">
+    <div style="background: var(--card-bg); border-left: 5px solid var(--accent-1); border-radius: 0 12px 12px 0; padding: 18px 24px;">
+      <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; color: var(--accent-1); margin-bottom: 6px;">Pergunta Norteadora Central</div>
+      <p style="font-family: 'Merriweather', Georgia, serif; font-size: 18.5px; font-weight: 700; color: var(--text-dark); line-height: 1.4;">
+        Qual é o impacto da inadequação da formação docente em Física (AFD Grupo 3) no desempenho das escolas no ENEM 2024 e como o nível socioeconômico escolar (INSE) modera essa relação?
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="ed-card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 22px 24px;">
+        <div>
+          <div style="font-family: 'Merriweather', serif; font-size: 30px; font-weight: 900; color: var(--accent-1); margin-bottom: 8px;">01 · Q1</div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">Quanto custa a improvisação?</h3>
+          <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.48;">Quanto o AFD G3 reduz o acerto em Física após controlar nível socioeconômico, rede, insumos e efeitos fixos estaduais?</p>
+        </div>
+        <div style="border-top: 1px solid var(--divider); padding-top: 14px; margin-top: 22px; font-size: 14px; color: var(--text-dark);">
+          <strong style="color: var(--accent-1);">Hipótese H1:</strong> penalidade líquida severa (&beta;<sub>G3</sub> &lt; 0), espelhada pelo ganho do especialista (&beta;<sub>G1</sub> &gt; 0).
+        </div>
+      </div>
+
+      <div class="ed-card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 22px 24px;">
+        <div>
+          <div style="font-family: 'Merriweather', serif; font-size: 30px; font-weight: 900; color: var(--accent-1); margin-bottom: 8px;">02 · Q2</div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">Compensação ou bloqueio?</h3>
+          <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.48;">O especialista compensa a pobreza extrema (<strong>H2A</strong>, Coleman) ou esbarra em carências materiais e efeito-piso de 20% (<strong>H2B</strong>)?</p>
+        </div>
+        <div style="border-top: 1px solid var(--divider); padding-top: 14px; margin-top: 22px; font-size: 14px; color: var(--text-dark);">
+          <strong style="color: var(--accent-1);">Teste H2A vs. H2B:</strong> interação AFD &times; INSE positiva (&beta;<sub>3</sub> &gt; 0 compensatória) ou negativa (&beta;<sub>3</sub> &lt; 0 bloqueio).
+        </div>
+      </div>
+
+      <div class="ed-card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 22px 24px;">
+        <div>
+          <div style="font-family: 'Merriweather', serif; font-size: 30px; font-weight: 900; color: var(--accent-1); margin-bottom: 8px;">03 · Q3</div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">É mesmo falta de PCK?</h3>
+          <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.48;">A perda é específica dos saberes de Física ou é apenas marcador difuso de escolas precárias?</p>
+        </div>
+        <div style="border-top: 1px solid var(--divider); padding-top: 14px; margin-top: 22px; font-size: 14px; color: var(--text-dark);">
+          <strong style="color: var(--accent-1);">Hipótese H3:</strong> penalidade persiste <strong>nos mesmos alunos</strong> intraescola (&Delta;<sub>Fís&minus;Quím</sub> &lt; 0) e via itens TRI.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>05 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Esse cenário nos leva diretamente ao nosso Problema Central: qual o impacto da inadequação da formação docente em Física no ENEM 2024 e como o nível socioeconômico escolar modera essa relação?
+Para respondê-lo sem achismos, desdobramos o trabalho em três perguntas testáveis:
+Q1 mede a penalidade líquida controlando tudo que podemos observar na escola e no estado.
+Q2 testa duas teorias rivais: a Hipótese da Escola Compensatória pós-Coleman (o bom professor ajuda mais onde a pobreza é maior) contra a Hipótese do Bloqueio Estrutural (na pobreza extrema, sem base matemática/leitora e estrutura mínima, o desempenho trava no piso de 20%).
+E Q3 é a prova de fogo causal: comparando Física contra Química dentro da mesma escola e nos mesmos alunos, a perda é mesmo específica do PCK de Física?
+
+[DEFESA / BANCA]
+- Referenciais da Q2: Coleman et al. (1966), Hanushek (1979), Alves, Soares & Xavier (2014) para o INSE (SAEB/INEP 2023).
+- A clareza entre H2A (β₃ > 0) e H2B (β₃ < 0) elimina qualquer ambiguidade interpretativa antes de mostrar os resultados.
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 6: ATO 2 - ENGENHARIA DE DADOS ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-2);">
+      <span class="ed-dot" style="background: var(--accent-2);"></span>
+      <span>ATO 2 · COMO INVESTIGAMOS — ENGENHARIA DE DADOS (1/2)</span>
+    </div>
+    <h2 class="ed-title">Abrimos a caixa-preta de Ciências da Natureza em escala censitária, item por item</h2>
+  </div>
+  <div class="ed-body">
+    <div class="flow-row" style="gap: 12px;">
+      <div class="ed-card" style="flex: 1; padding: 20px 18px;">
+        <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.9px; color: var(--accent-2); margin-bottom: 10px;">01 · INTEGRAÇÃO</div>
+        <div style="font-family: 'Merriweather', serif; font-size: 17px; font-weight: 900; margin-bottom: 8px;">3 Bases Oficiais</div>
+        <p style="font-size: 14px; color: var(--text-body); line-height: 1.45;">ENEM 2024 (1,61 GB) + Censo Escolar 2024 (AFD, DSU, TDI, ATU) + SAEB/INSE.</p>
+      </div>
+      <div class="flow-arrow" style="color: var(--accent-2);">→</div>
+      <div class="ed-card" style="flex: 1; padding: 20px 18px;">
+        <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.9px; color: var(--accent-2); margin-bottom: 10px;">02 · LINKAGE EXATO</div>
+        <div style="font-family: 'Merriweather', serif; font-size: 17px; font-weight: 900; margin-bottom: 8px;">Polars &amp; Arrow</div>
+        <p style="font-size: 14px; color: var(--text-body); line-height: 1.45;">Pareamento determinístico via <code>CO_ESCOLA = CO_ENTIDADE</code> com <em>LazyFrame</em>.</p>
+      </div>
+      <div class="flow-arrow" style="color: var(--accent-2);">→</div>
+      <div class="ed-card" style="flex: 1; padding: 20px 18px;">
+        <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.9px; color: var(--accent-2); margin-bottom: 10px;">03 · DECODIFICAÇÃO</div>
+        <div style="font-family: 'Merriweather', serif; font-size: 17px; font-weight: 900; margin-bottom: 8px;">45 Itens de CN</div>
+        <p style="font-size: 14px; color: var(--text-body); line-height: 1.45;">Confronto vetorial de <code>TX_RESPOSTAS_CN</code> contra o gabarito por disciplina.</p>
+      </div>
+      <div class="flow-arrow" style="color: var(--accent-2);">→</div>
+      <div class="ed-card" style="flex: 1; padding: 20px 18px;">
+        <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.9px; color: var(--accent-2); margin-bottom: 10px;">04 · AUDITORIA</div>
+        <div style="font-family: 'Merriweather', serif; font-size: 17px; font-weight: 900; margin-bottom: 8px;">16 Itens Válidos</div>
+        <p style="font-size: 14px; color: var(--text-body); line-height: 1.45;">Expurgo oficial do item anulado <code>61076</code> (<code>IN_ITEM_ABAN = 1</code>).</p>
+      </div>
+    </div>
+
+    <div class="pill-row" style="margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--divider);">
+      <div class="pill-stat">
+        <div class="num">22.999</div>
+        <div class="lbl">Escolas na amostra representativa (&ge;10 concluintes nos 2 dias)</div>
+      </div>
+      <div class="pill-stat">
+        <div class="num">1,17 milhão</div>
+        <div class="lbl">Concluintes presentes no 2º dia avaliados item a item</div>
+      </div>
+      <div class="pill-stat">
+        <div class="num">4.960</div>
+        <div class="lbl">Municípios brasileiros cobertos nas 27 UFs (22.776 no OLS)</div>
+      </div>
+      <div class="pill-stat">
+        <div class="num">16 itens</div>
+        <div class="lbl">Válidos de Física (pareados com 10 de Química e 18 de Biologia)</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>06 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Como contornamos a cortina de fumaça da nota agregada? Construímos um pipeline em Python com Polars e Apache Arrow para processar, sem amostragem, o arquivo bruto de 1,61 GB do ENEM 2024 junto ao Censo Escolar e ao SAEB/INSE. Ligamos deterministicamente cada aluno à sua escola e decodificamos posicionalmente as 45 letras marcadas no cartão-resposta de Ciências da Natureza contra o gabarito do caderno. Dos 17 itens de Física originais, expurgamos o item 61076 — que foi formalmente anulado pelo INEP — chegando a exatamente 16 itens válidos de Física, mais 10 de Química e 18 de Biologia para comparação, cobrindo 22.999 escolas e 1,17 milhão de alunos em 4.960 municípios.
+
+[DEFESA / BANCA]
+- Expurgo do Item 61076 (Pergunta 5): Não foi escolha casuística. No arquivo oficial ITENS_PROVA_2024.csv, ele consta como IN_ITEM_ABAN == 1 (Habilidade 6). Um item anulado tem discriminação efetiva a = 0 e gera ruído espúrio se mantido.
+- Funil completo no Apêndice A2 (Slide 17): 29.400 brutas -> 22.999 (>=10 presentes) -> 22.776 (vetor completo de covariáveis) -> 16.133 (públicas com INSE) -> 10.020 (sensibilidade >=30 alunos).
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 7: ATO 2 - ESTRATÉGIA ECONOMÉTRICA ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-2);">
+      <span class="ed-dot" style="background: var(--accent-2);"></span>
+      <span>ATO 2 · ESTRATÉGIA ECONOMÉTRICA E ROBUSTEZ (2/2)</span>
+    </div>
+    <h2 class="ed-title">Três camadas de modelos isolam o efeito do professor contra vieses institucionais</h2>
+  </div>
+  <div class="ed-body" style="justify-content: space-between; padding-top: 6px;">
+    <div style="display: flex; flex-direction: column;">
+      <div style="display: grid; grid-template-columns: 76px 320px 1fr; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--divider);">
+        <span style="font-family: 'Merriweather', serif; font-size: 32px; font-weight: 900; color: var(--accent-2);">01</span>
+        <div>
+          <div style="font-size: 18px; font-weight: 700;">OLS Hierárquico + Espelho</div>
+          <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;">Responde Q1 · N = 22.776 escolas</div>
+        </div>
+        <span style="font-size: 16px; color: var(--text-body); line-height: 1.45;">Estima o efeito de <strong>AFD G3</strong> e o modelo espelho de <strong>AFD G1</strong> controlando rede, urbano/rural, DSU, distorção idade-série (TDI), alunos/turma (ATU), abstenção e <strong>27 Efeitos Fixos de UF</strong>.</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 76px 320px 1fr; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--divider);">
+        <span style="font-family: 'Merriweather', serif; font-size: 32px; font-weight: 900; color: var(--accent-2);">02</span>
+        <div>
+          <div style="font-size: 18px; font-weight: 700;">Moderação AFD &times; INSE</div>
+          <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;">Responde Q2 · N = 16.133 públicas</div>
+        </div>
+        <span style="font-size: 16px; color: var(--text-body); line-height: 1.45;">Interação multiplicativa com variáveis centralizadas na média para medir a inclinação <strong>&part;Y / &part;AFD</strong> ao longo do INSE, mais corte de sensibilidade (<strong>&ge; 30 alunos</strong>, N = 10.020).</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 76px 320px 1fr; align-items: center; padding: 20px 0;">
+        <span style="font-family: 'Merriweather', serif; font-size: 32px; font-weight: 900; color: var(--accent-2);">03</span>
+        <div>
+          <div style="font-size: 18px; font-weight: 700;">Intraescola + Itens TRI</div>
+          <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;">Responde Q3 · N = 22.776 escolas</div>
+        </div>
+        <span style="font-size: 16px; color: var(--text-body); line-height: 1.45;">Primeiras diferenças nos <strong>mesmos alunos</strong> (<code>&Delta; Física &minus; Química</code>) cancelam gestão, prédio e entorno; partição dos 16 itens pela dificuldade TRI (<em>b</em>) revela onde o aluno trava.</span>
+      </div>
+    </div>
+
+    <div class="ed-card" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 16px 22px; margin-top: 10px;">
+      <div style="font-size: 14px; color: var(--text-dark); line-height: 1.38;">
+        <strong style="color: var(--accent-2);">Erros clusterizados:</strong> variância robusta agrupada em <strong>4.960 municípios</strong> (dependência espacial).
+      </div>
+      <div style="font-size: 14px; color: var(--text-dark); line-height: 1.38;">
+        <strong style="color: var(--accent-2);">Zero colinearidade:</strong> todos os fatores <strong>VIF &lt; 1,50</strong> (AFD G3 = 1,07; DSU = 1,04).
+      </div>
+      <div style="font-size: 14px; color: var(--text-dark); line-height: 1.38;">
+        <strong style="color: var(--accent-2);">Viés de atenuação (LGPD):</strong> agregação por escola puxa |&beta;| para zero — efeito real em sala é <strong>ainda maior</strong>.
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>07 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Para não confundir falta de professor com outros problemas da escola, empilhamos três famílias de modelos.
+Primeiro, regressões OLS progressivas com 27 efeitos fixos estaduais e controles de fluxo, tamanho de turma, DSU e abstenção.
+Segundo, um modelo de moderação multiplicativa apenas nas 16.133 escolas públicas para testar como o efeito docente muda da pobreza extrema até os estratos mais estáveis.
+Terceiro, um desenho quase-experimental intraescola: subtraímos a nota de Química da nota de Física nos mesmos alunos. Isso elimina algebricamente diretoria, infraestrutura e violência no bairro. Tudo isso com erros clusterizados em 4.960 municípios e VIF abaixo de 1,50.
+
+[DEFESA / BANCA]
+- Por que agregação escolar não invalida os achados (Pergunta 3)? Por força da LGPD, o INEP não vincula aluno a turma nos dados abertos. Pela econometria clássica, erro de medida clássico no preditor causa viés de atenuação em direção a zero — portanto nossas estimativas são um piso conservador do efeito real em sala.
+- Por que OLS + clusters em vez de HLM? Ver Apêndice A1 (Slide 16): HLM exige ortogonalidade estrita E[μ_m|X]=0, violada aqui.
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 8: ATO 3 - RESULTADO Q1 (TRADUÇÃO HUMANA) ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-3);">
+      <span class="ed-dot" style="background: var(--accent-3);"></span>
+      <span>ATO 3 · RESULTADO Q1 · H1 CONFIRMADA (1/5)</span>
+    </div>
+    <h2 class="ed-title">Q1: Cada +10 p.p. fora da área custa &minus;0,44 p.p. — o bastante para quase dobrar o aprendizado real</h2>
+  </div>
+  <div class="split split-40">
+    <div class="kpi-stack" style="gap: 12px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="kpi-item" style="padding: 14px 16px;">
+          <div class="kpi-num" style="color: var(--accent-3); font-size: 31px;">&minus;0,444 p.p.</div>
+          <div class="kpi-label" style="font-size: 13px;">Por +10 p.p. de <strong>AFD G3</strong><br>(<em>t</em> = &minus;10,08; <em>p</em> = 7,1&times;10<sup>&minus;24</sup>)</div>
+        </div>
+        <div class="kpi-item" style="padding: 14px 16px;">
+          <div class="kpi-num" style="color: var(--accent-3-dark); font-size: 31px;">+0,395 p.p.</div>
+          <div class="kpi-label" style="font-size: 13px;">Espelho +10 p.p. <strong>AFD G1</strong><br>(<em>t</em> = +9,58; <em>p</em> = 1,0&times;10<sup>&minus;21</sup>)</div>
+        </div>
+      </div>
+      <div style="font-size: 13px; color: var(--text-muted); padding: 0 4px;">
+        Modelo completo (N = 22.776; <strong>R<sup>2</sup><sub>adj</sub> = 0,668</strong>). Modelos espelho alternativos: simetria exata entre perda (G3) e ganho (G1).
+      </div>
+      <div class="human-box" style="border-left-color: var(--accent-3);">
+        <div class="human-tag" style="color: var(--accent-3);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 12c4.42 0 8 2.24 8 5v2H4v-2c0-2.76 3.58-5 8-5z"/></svg>
+          O que &minus;0,44 p.p. significa em valores humanos?
+        </div>
+        <ul>
+          <li>• <strong>Trocar 100% G3 por G1 (+4,4 p.p.)</strong> = <strong>+0,71 questão real/aluno</strong> — quase <strong>dobra (+95%)</strong> o ganho estadual acima do chute (0,75 &rarr; 1,46).</li>
+          <li>• <strong>Em 1 turma (30 alunos):</strong> <strong>+21 acertos</strong> de Física ganhos na sala (ou <strong>+71</strong> numa escola de 100 concluintes).</li>
+          <li>• <strong>Na rede estadual inteira:</strong> zerar os 25,2% de G3 resgataria <strong>~154 mil acertos</strong> em um único ENEM.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <img src="assets/fig04_forest_ols.png" alt="Forest plot dos modelos OLS e efeitos padronizados">
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>08 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Chegamos à resposta da primeira pergunta, e o resultado confirma H1 com altíssima precisão estatística. No modelo OLS completo, explicando dois terços da variância nacional (R² ajustado = 0,668), cada 10 pontos percentuais a mais de professores fora da área derrubam a nota da escola em −0,444 p.p. E no modelo espelho, colocar 10 p.p. de físicos licenciados devolve exatamente +0,395 p.p.
+Mas o que −0,444 ponto percentual significa para pessoas reais? A transição completa de uma escola sem nenhum físico para uma escola com 100% de licenciados em Física projeta +4,4 p.p. Em uma prova de 16 questões, isso equivale a +0,71 questão por aluno — o que praticamente dobra (+95%) o aprendizado líquido da rede estadual acima do chute (que era 0,75 questão). Em uma turma de 30 alunos, são 21 acertos a mais; em 100 alunos, 71 acertos; e, se zerássemos os 25,2% de docência fora da área na rede estadual, seriam ~154 mil questões resgatadas do chute num único ENEM!
+
+[DEFESA / BANCA]
+- CUIDADO CRÍTICO: M3 (−0,444) e M3E (+0,395) são modelos ESPELHO (substituem G3 por G1). Nunca somar os dois para dizer "8,39 p.p." — a transição 100% G3 -> 100% G1 é ~+4,4 p.p. (M3) ou +4,0 p.p. (M3E).
+- Por que ATU (alunos/turma) é positivo (+0,55 d.p.) no Painel B? Artefato socioespacial: escolas urbanas maiores têm turmas maiores e melhor infraestrutura; turmas pequenas concentram-se em escolas rurais/vulneráveis.
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 9: ATO 3 - RESULTADO Q2 ESTRATOS INSE ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-3);">
+      <span class="ed-dot" style="background: var(--accent-3);"></span>
+      <span>ATO 3 · RESULTADO Q2 · O EFEITO-PISO NA PRÁTICA (2/5)</span>
+    </div>
+    <h2 class="ed-title">Q2: Na pobreza extrema, o efeito-piso trava o professor; com estrutura, o ganho dispara</h2>
+  </div>
+  <div class="split split-38">
+    <div class="kpi-stack" style="gap: 12px;">
+      <div class="ed-card" style="padding: 15px 18px; border-left: 4px solid var(--accent-3-dark); border-radius: 0 12px 12px 0;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-size: 12.5px; font-weight: 800; color: var(--accent-3-dark); text-transform: uppercase;">INSE Nível II (802 públicas)</span>
+          <span style="font-family: 'Merriweather', serif; font-size: 20px; font-weight: 900; color: var(--accent-3-dark);">&Delta; = +1,0 p.p.</span>
+        </div>
+        <div style="font-size: 13.5px; color: var(--text-body); margin-top: 5px; line-height: 1.42;">
+          G3 &ge; 35%: <strong>20,3%</strong> vs. G1 &ge; 75%: <strong>21,3%</strong>.<br>
+          <em>Em valores humanos:</em> <strong>0,16 questão/aluno</strong> — só <strong>1 acerto extra a cada 6 alunos</strong> (~5 na turma de 30). Todos presos no chute de 20%.
+        </div>
+      </div>
+
+      <div class="ed-card" style="padding: 15px 18px; border-left: 4px solid var(--accent-3); border-radius: 0 12px 12px 0;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-size: 12.5px; font-weight: 800; color: var(--accent-3); text-transform: uppercase;">INSE Nível VII (públicas estruturadas)</span>
+          <span style="font-family: 'Merriweather', serif; font-size: 20px; font-weight: 900; color: var(--accent-3);">&Delta; = +7,9 p.p.</span>
+        </div>
+        <div style="font-size: 13.5px; color: var(--text-body); margin-top: 5px; line-height: 1.42;">
+          G3 &ge; 35%: <strong>34,1%</strong> vs. G1 &ge; 75%: <strong>42,1%</strong>.<br>
+          <em>Em valores humanos:</em> <strong>+1,27 questão/aluno</strong> — <strong>+38 acertos numa turma de 30</strong> (+127 em 100 alunos).
+        </div>
+      </div>
+
+      <div class="human-box" style="border-left-color: var(--accent-3);">
+        <div class="human-tag" style="color: var(--accent-3);">Por que o PCK trava na pobreza extrema?</div>
+        <p>Sem letramento funcional, matemática básica e laboratório, o especialista gasta a aula nivelando frações — e não consegue ativar a Física.</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <img src="assets/fig05_inse_estratos.png" alt="Desempenho em Física por estrato INSE e perfil docente">
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>09 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Agora vamos à Pergunta 2: o professor especialista consegue compensar sozinho a pobreza extrema? A resposta visual das 16.133 escolas públicas é um choque de realidade.
+No estrato mais vulnerável — o INSE Nível II, com 802 escolas públicas — ter maioria de físicos licenciados ou ter muitos professores improvisados praticamente empata no piso do chute: 21,3% contra 20,3%, diferença de apenas +1,0 p.p. Traduzindo em gente: isso dá apenas 1 acerto a mais a cada 6 alunos, cerca de 5 acertos numa sala de 30.
+Por outro lado, conforme a escola ultrapassa um limiar de estabilidade material e cognitiva e chega ao Nível VII, o diferencial explode para +7,9 p.p. (42,1% vs. 34,1%) — o que equivale a +1,27 questão inteira por estudante, ou +38 acertos em uma única turma de 30 alunos! Não é que a escola pobre não precise de físico: é que jogar o especialista sem base leitora, álgebra mínima e laboratório paralisa o PCK no piso de 20%.
+
+[DEFESA / BANCA]
+- CUIDADO IMPORTANTE NA LEITURA DA FIGURA: Os valores exatos das curvas plotadas (sem controles) no Nível II são 21,30% (G1 >= 75%) vs. 20,33% (G3 >= 35%), diferença = +0,97 p.p. (+1,0 p.p. arredondado). Já no Nível VII são 42,05% vs. 34,14%, diferença = +7,91 p.p. (+7,9 p.p.).
+- O que significa isso para política pública? Que o professor especialista é condição NECESSÁRIA, mas não SUFICIENTE no vácuo material.
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 10: ATO 3 - RESULTADO Q2 INTERAÇÃO ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-3);">
+      <span class="ed-dot" style="background: var(--accent-3);"></span>
+      <span>ATO 3 · RESULTADO Q2 · H2B CONFIRMADA (3/5)</span>
+    </div>
+    <h2 class="ed-title">Q2: A interação negativa (&beta;&#770;<sub>3</sub> = &minus;0,362) refuta a escola compensatória e prova o bloqueio</h2>
+  </div>
+  <div class="split split-38">
+    <div class="kpi-stack" style="gap: 12px;">
+      <div class="kpi-item" style="padding: 16px 20px;">
+        <div class="kpi-num" style="color: var(--accent-3); font-size: 36px;">&beta;&#770;<sub>3</sub> = &minus;0,362</div>
+        <div class="kpi-label">Interação <strong>AFD G3 &times; INSE</strong> nas escolas públicas (N = 16.133; <em>t</em> = &minus;9,28; <em>p</em> = 6,5&times;10<sup>&minus;20</sup>).</div>
+      </div>
+
+      <div class="ed-card" style="padding: 14px 18px; font-size: 14px; line-height: 1.5; color: var(--text-body);">
+        • <strong>Espelho G1 &times; INSE:</strong> <strong style="color: var(--accent-3-dark);">&beta;&#770;<sub>3</sub>* = +0,329</strong> (<em>p</em> = 4,3&times;10<sup>&minus;17</sup>)<br>
+        • <strong>Sensibilidade (&ge; 30 alunos, N = 10.020):</strong> <strong>&beta;&#770;<sub>3</sub> = &minus;0,436</strong> (<em>R<sup>2</sup><sub>adj</sub></em> = 0,679) — fenômeno ainda mais forte!
+      </div>
+
+      <div class="human-box" style="border-left-color: var(--accent-3);">
+        <div class="human-tag" style="color: var(--accent-3);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17h18v2H3v-2zm0-6h18v2H3v-2zm0-6h18v2H3V5z"/></svg>
+          <span>O QUE <span style="text-transform: none;">&beta;&#770;<sub>3</sub></span> = &minus;0,362 SIGNIFICA EM VALORES HUMANOS?</span>
+        </div>
+        <ul>
+          <li>• <strong>Cada +1 ponto no INSE</strong> encarece a falta de físico em <strong>+3,6 p.p.</strong> (<strong>0,58 questão</strong> extra perdida por aluno).</li>
+          <li>• No <strong>INSE VII</strong> (controlando UF e insumos), substituir a equipe inteira muda <strong>+6,3 p.p.</strong> = <strong>+1,0 questão inteira por aluno</strong> (+100 acertos em 100 alunos).</li>
+          <li>• <strong>Veredito Q2:</strong> H2A refutada; <strong>H2B (Bloqueio Estrutural) confirmada</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <img src="assets/fig06_efeito_marginal_inse.png" alt="Efeito marginal condicional da AFD ao longo do INSE">
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>10 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Os gráficos anteriores poderiam ser apenas diferença descritiva de redes. Mas aqui está a prova econométrica formal controlando rede, fluxo, tamanho de turma, DSU, abstenção e as 27 UFs. O coeficiente de interação entre AFD G3 e INSE é fortemente negativo: β̂₃ = −0,362 (p = 6,5 × 10⁻²⁰), e espelhado em +0,329 para o Grupo 1. Quando restringimos às escolas grandes (≥ 30 alunos, N = 10.020), a interação se intensifica para −0,436 com R² ajustado de 0,679.
+Em valores humanos: no modelo controlado, cada +1 ponto na escala do INSE aumenta em +3,6 p.p. (+0,58 questão/aluno) a vantagem de ter físicos licenciados em vez de docentes improvisados. No Nível VII do INSE, a derivada condicional chega a −0,625 p.p. por +10 p.p. — isto é, +6,3 p.p. ou +1,0 questão inteira por estudante na escola! Isso falsifica H2A e confirma categoricamente H2B: o bloqueio estrutural trava a ação isolada do professor.
+
+[DEFESA / BANCA]
+- Por que centralizamos na média (Pergunta 11)? Aiken & West (1991): sem centralização, o produto X1*X2 gera multicolinearidade artificial severa. Centralizar mantém β̂₃ e R² matematicamente idênticos, reduz todos os VIF para <= 1,32 e faz β₁ medir o efeito no INSE médio público (4,90).
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 11: ATO 3 - RESULTADO Q3 INTRAESCOLA ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-3);">
+      <span class="ed-dot" style="background: var(--accent-3);"></span>
+      <span>ATO 3 · RESULTADO Q3 · H3 CONFIRMADA (4/5)</span>
+    </div>
+    <h2 class="ed-title">Q3: Nos mesmos alunos e na mesma escola, faltar físico penaliza especificamente a Física</h2>
+  </div>
+  <div class="split split-38">
+    <div class="kpi-stack" style="gap: 12px;">
+      <div class="kpi-item" style="padding: 16px 20px;">
+        <div class="kpi-num" style="color: var(--accent-3); font-size: 36px;">&minus;0,107 p.p.</div>
+        <div class="kpi-label">Penalidade extra em <strong>Física vs. Química</strong> a cada +10 p.p. de AFD G3 na mesma escola (<em>t</em> = &minus;4,77; <em>p</em> = 1,83&times;10<sup>&minus;6</sup>; N = 22.776).</div>
+      </div>
+
+      <div class="ed-card" style="padding: 14px 18px; font-size: 14px; color: var(--text-body); line-height: 1.45;">
+        <strong>Blindagem causal (&mu;<sub>e</sub> &minus; &mu;<sub>e</sub> = 0):</strong> o mesmo estudante faz a prova no mesmo dia, sob a mesma diretoria, prédio e bairro. O que muda é quem está na lousa.
+      </div>
+
+      <div class="human-box" style="border-left-color: var(--accent-3);">
+        <div class="human-tag" style="color: var(--accent-3);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l-10-5v6c0 5.55 4.27 10.74 10 12 5.73-1.26 10-6.45 10-12V6l-10 5z"/></svg>
+          O que &minus;0,107 p.p. significa em valores humanos?
+        </div>
+        <ul>
+          <li>• Cada <strong>+10 p.p.</strong> de docente fora da área custa <strong>~1 acerto extra a cada 1.000 respostas</strong> só em Física.</li>
+          <li>• Numa escola 100% improvisada (<strong>&minus;1,07 p.p.</strong>), em <strong>100 alunos (1.600 resp.)</strong> perdem-se <strong>~17 acertos exclusivamente em Física</strong> (<strong>1 a cada 6 alunos</strong>) que <em>esses mesmos jovens não perderam em Química</em>.</li>
+          <li>• <strong>Veredito Q3:</strong> não é só "escola ruim" — é falta estrita de <strong>PCK de Física</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <img src="assets/fig07_intraescola_cn.png" alt="Contraste intraprova entre Física, Química e Biologia">
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>11 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Um avaliador exigente perguntaria (e com razão): "Caetano, e se as escolas que não têm professor de Física também tiverem pior direção, menos verba ou violência na vizinhança?"
+Essa é a Pergunta 3. Para blindar o estudo, comparamos Física contra Química dentro da mesma escola e nos mesmos alunos. Como o prédio, o diretor e a comunidade são idênticos para as duas provas, eles se cancelam matematicamente. E o que sobra? Uma penalidade líquida altamente significante de −0,107 p.p. por +10 p.p. de AFD G3 só em Física!
+Em valores humanos: parece pequeno (−0,107 p.p.), mas isso já descontou toda a escola e a Química dos mesmos alunos! Em uma escola sem físico licenciado (−1,07 p.p.), 100 concluintes perdem ~17 acertos exclusivamente em Física — 1 questão perdida a cada 6 alunos — que esses mesmos estudantes acertaram proporcionalmente em Química. É a assinatura direta da falta de PCK de Física.
+
+[DEFESA / BANCA]
+- Por que deu significante contra Química (−0,107, p = 1,83e-6) e não contra Biologia (−0,035, p = 0,065) (Pergunta 9)? Química e Física dividem a mesma gramática quantitativa e modelagem analítica, servindo de controle pareado ideal. No modelo simétrico (Tab. 4.5, Col. 3), AFD G3 de Física segue significativo (−0,106, p = 0,008), enquanto o de Biologia é nulo (+0,062).
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 12: ATO 3 - ANATOMIA TRI ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-3);">
+      <span class="ed-dot" style="background: var(--accent-3);"></span>
+      <span>ATO 3 · RESULTADO Q3 · ANATOMIA PSICOMÉTRICA TRI (5/5)</span>
+    </div>
+    <h2 class="ed-title">Onde a aprendizagem quebra: abismo de até +28 p.p. nos itens acessíveis e colapso nos difíceis</h2>
+  </div>
+  <div class="split split-36">
+    <div class="kpi-stack" style="gap: 12px;">
+      <div class="ed-card" style="padding: 15px 18px; border-left: 4px solid var(--accent-3); border-radius: 0 12px 12px 0;">
+        <div style="font-size: 12px; font-weight: 800; color: var(--accent-3); text-transform: uppercase;">8 Itens Acessíveis (<span style="text-transform: none;">b</span> &le; 1,28)</div>
+        <p style="font-size: 14px; color: var(--text-body); margin-top: 5px; line-height: 1.45;">
+          Circuitos, óptica e calorimetria básica. Gap médio Priv–Est de <strong>+19,8 p.p.</strong> e pico de <strong>+28,2 p.p.</strong> (Item 84075: <strong>~6 em 10</strong> na Privada e <strong>~5 em 10</strong> na Federal acertam, contra menos de <strong>3 em 10</strong> na Estadual).
+        </p>
+      </div>
+
+      <div class="ed-card" style="padding: 15px 18px; border-left: 4px solid var(--accent-3-dark); border-radius: 0 12px 12px 0;">
+        <div style="font-size: 12px; font-weight: 800; color: var(--accent-3-dark); text-transform: uppercase;">8 Itens Difíceis (<span style="text-transform: none;">b</span> &gt; 1,28)</div>
+        <p style="font-size: 14px; color: var(--text-body); margin-top: 5px; line-height: 1.45;">
+          Estadual cai para <strong>21,95%</strong> = <strong>1,76 acerto em 8</strong> (contra <strong>1,60</strong> no chute aleatório). Privada e Federal também caem (~28–30%).
+        </p>
+      </div>
+
+      <div class="human-box" style="border-left-color: var(--accent-3);">
+        <div class="human-tag" style="color: var(--accent-3);">Refuta o mito do "chute por cansaço"</div>
+        <p>O aluno público acerta <strong>39%</strong> nos itens conceituais diretos (<code>68866</code>, <code>117837</code>) — ele tenta a prova, mas perde a <strong>cidadania científica</strong> nos tópicos sem especialista.</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <img src="assets/fig08_tri_itens.png" alt="Acerto por dificuldade TRI nos 16 itens válidos de Física">
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>12 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Por fim, abrimos cada uma das 16 questões de Física ordenadas pelo parâmetro b de dificuldade da TRI. Esse gráfico desmonta uma objeção comum: "será que o aluno da escola estadual simplesmente não chuta tudo por cansaço no 2º dia?"
+Não! Veja a metade esquerda — os 8 itens acessíveis do cotidiano (circuitos, óptica, calorimetria). Neles, o aluno estadual engaja e chega a quase 40% de acerto (como 39,2% no item 68866 e 39,0% no 117837). Mas é justamente aí que se abre o maior abismo de equidade: até +28,2 p.p. de vantagem no item 84075, onde ~6 em cada 10 alunos da privada e ~5 em 10 da federal acertam, contra menos de 3 em 10 na estadual. É a perda da cidadania científica elementar pela ausência de PCK.
+Já nos 8 itens difíceis à direita (b > 1,28), o rendimento estadual colapsa para 21,95% (1,76 em 8 questões, indistinguível do chute de 1,60), e todas as redes despencam juntas pela sobrecarga formal e abandono de física contemporânea.
+
+[DEFESA / BANCA]
+- Antecipa Pergunta 6 ("desinteresse no 2º dia"): estratificação por dificuldade b (de 39,25% a 10,68%) prova engajamento seletivo e barreira cognitiva real, além de já termos controlado pela Taxa de Abstenção no Dia 2 (β = −0,058 p.p.) no modelo OLS.
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 13: ATO 4 - SÍNTESE DAS RESPOSTAS ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-4);">
+      <span class="ed-dot" style="background: var(--accent-4);"></span>
+      <span>ATO 4 · SÍNTESE CONCLUSIVA (1/3)</span>
+    </div>
+    <h2 class="ed-title">Veredito claro: todas as três perguntas foram respondidas pelos dados censitários</h2>
+  </div>
+  <div class="ed-body" style="justify-content: space-between; padding-top: 8px;">
+    <table class="ed-table">
+      <thead>
+        <tr style="border-bottom: 2px solid var(--accent-4);">
+          <th style="color: var(--accent-4); width: 23%;">Questão &amp; Hipótese</th>
+          <th style="color: var(--accent-4); width: 25%;">Evidência Estatística</th>
+          <th style="color: var(--accent-4); width: 37%;">Tradução em Valores Humanos</th>
+          <th style="color: var(--accent-4); width: 15%; text-align: center;">Veredito</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color: var(--text-dark);">Q1 / H1</strong><br>Penalidade Docente</td>
+          <td><strong>&minus;0,444 p.p.</strong> / +10 p.p. G3<br>(Espelho G1: +0,395; R<sup>2</sup> = 0,668)</td>
+          <td>Transição G3 &rarr; G1 (+4,4 p.p.) <strong>quase dobra</strong> o aprendizado real: <strong>+21 acertos / turma de 30</strong>.</td>
+          <td style="text-align: center;"><span class="badge badge-ok">Confirmada</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--text-dark);">Q2 / H2A</strong><br>Escola Compensatória</td>
+          <td>Interação &beta;&#770;<sub>3</sub> &lt; 0<br>(contrário à tese equalizadora)</td>
+          <td>No INSE Nível II, especialista só move <strong>1 acerto a cada 6 alunos</strong> (&Delta; = +1,0 p.p., no piso de 20%).</td>
+          <td style="text-align: center;"><span class="badge badge-no">Refutada</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--text-dark);">Q2 / H2B</strong><br>Bloqueio Estrutural</td>
+          <td><strong>&beta;&#770;<sub>3</sub> = &minus;0,362</strong> (<em>p</em> &lt; 10<sup>&minus;19</sup>)<br>Sensibilidade &ge; 30: &minus;0,436</td>
+          <td>Quando há estrutura (INSE VII), a vantagem salta para <strong>+38 acertos / turma de 30</strong> (+7,9 p.p.).</td>
+          <td style="text-align: center;"><span class="badge badge-ok">Confirmada</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--text-dark);">Q3 / H3</strong><br>Especificidade PCK</td>
+          <td>Intraescola <strong>&minus;0,107 p.p.</strong> (<em>p</em> &lt; 10<sup>&minus;5</sup>)<br>Gap TRI até +28,2 p.p.</td>
+          <td>Na mesma escola e alunos, <strong>~17 acertos perdidos só em Física / 100 alunos</strong> frente à Química.</td>
+          <td style="text-align: center;"><span class="badge badge-ok">Confirmada</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="ed-footer-line" style="color: var(--accent-4); margin-top: 22px;">
+      A formação específica em Física é insubstituível — mas precisa de base material mínima para romper o piso de 20%.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>13 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Amarrando toda a nossa trajetória até aqui, temos uma resposta cristalina para cada pergunta formulada no início:
+Q1 (H1 confirmada): a docência fora da área custa −0,444 p.p. a cada 10 p.p. — o suficiente para quase dobrar o ganho real de uma turma de 30 alunos (+21 acertos) numa escola que passe a ter apenas licenciados em Física.
+Q2 (H2A refutada, H2B confirmada): na pobreza extrema (INSE II), o efeito-piso de 20% trava o professor (apenas 1 acerto extra a cada 6 alunos). A vantagem do físico especialista se destrava conforme a escola ganha base estrutural (+38 acertos por turma no INSE VII).
+Q3 (H3 confirmada): dentro dos mesmos estudantes e da mesma escola, faltar físico continua custando ~17 acertos exclusivos de Física a cada 100 alunos frente à Química, concentrados nos itens conceituais do dia a dia (gaps de até +28,2 p.p.).
+
+[DEFESA / BANCA]
+- Conexão direta Slide 5 -> Slide 13: cada hipótese tem seu teste estatístico, sua tradução pedagógica humana e seu veredito fechado.
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 14: ATO 4 - POLÍTICAS PÚBLICAS E LIMITES ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--accent-4);">
+      <span class="ed-dot" style="background: var(--accent-4);"></span>
+      <span>ATO 4 · IMPLICAÇÕES PARA POLÍTICAS PÚBLICAS &amp; LIMITAÇÕES (2/3)</span>
+    </div>
+    <h2 class="ed-title">Da evidência à ação: três frentes integradas para romper o colapso em Física</h2>
+  </div>
+  <div class="ed-body" style="justify-content: center; gap: 24px;">
+    <div class="flow-row" style="gap: 16px;">
+      <div class="ed-card" style="flex: 1; padding: 24px 22px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.9px; color: var(--accent-4);">01 · REFORMAR A META</div>
+        <h3 style="font-family: 'Merriweather', serif; font-size: 20px; font-weight: 900;">PNE &amp; FUNDEB-VAAR</h3>
+        <p style="font-size: 15px; color: var(--text-body); line-height: 1.48;">Trocar a ilusão do DSU por metas vinculantes de <strong>AFD Grupo 1 por disciplina</strong> como critério na Complementação-VAAR do Novo FUNDEB (sem criar nova despesa primária).</p>
+      </div>
+      <div class="flow-arrow" style="color: var(--accent-4);">→</div>
+      <div class="ed-card" style="flex: 1; padding: 24px 22px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.9px; color: var(--accent-4);">02 · ATRAIR E FIXAR</div>
+        <h3 style="font-family: 'Merriweather', serif; font-size: 20px; font-weight: 900;">Fim da Improvisação</h3>
+        <p style="font-size: 15px; color: var(--text-body); line-height: 1.48;">Combater a patologia alocativa (Ingersoll) com bolsas de atratividade em Física, indução docente, jornada em escola única e bônus de fixação em periferias e interior.</p>
+      </div>
+      <div class="flow-arrow" style="color: var(--accent-4);">→</div>
+      <div class="ed-card" style="flex: 1; padding: 24px 22px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.9px; color: var(--accent-4);">03 · CHOQUE INTEGRADO</div>
+        <h3 style="font-family: 'Merriweather', serif; font-size: 20px; font-weight: 900;">Romper o Bloqueio</h3>
+        <p style="font-size: 15px; color: var(--text-body); line-height: 1.48;">Nunca enviar o especialista ao vácuo material: associar professores do Grupo 1 a laboratórios multidisciplinares e nivelamento de leitura e matemática no 1º ano.</p>
+      </div>
+    </div>
+
+    <div class="ed-card" style="padding: 18px 22px; border-left: 4px solid var(--accent-4-dark); border-radius: 0 12px 12px 0;">
+      <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent-4-dark); margin-bottom: 5px;">Limitações Reconhecidas &amp; Agenda Futura</div>
+      <p style="font-size: 14px; color: var(--text-body); line-height: 1.48;">
+        <strong>Limites:</strong> corte transversal (ENEM 2024), agregação por escola imposta pela LGPD (gera viés de atenuação conservador) e autosseleção dos concluintes presentes.
+        <strong>Próximos passos:</strong> painéis longitudinais de valor adicionado na Sala Segura (SEDAP/INEP), etnografia de PCK em aula e avaliação quase-experimental de programas como PIBID e Residência Pedagógica.
+      </p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Licenciatura em Física · Caetano P. de Alencar Filho</span>
+    <span>14 / 15</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+O que fazemos com essa evidência? Propomos três frentes que conversam diretamente com os achados do TCC:
+1) Reformar o monitoramento do PNE e da Complementação-VAAR do Novo FUNDEB: abandonar o indicador enganoso do DSU e atrelar repasses por resultado ao AFD Grupo 1 por disciplina — usando verba já prevista na EC 108/2020.
+2) Enfrentar a disfunção alocativa com carreira, jornada concentrada em uma única escola e adicional de fixação geográfica para licenciados em Física.
+3) Superar o bloqueio estrutural de forma integrada: como o professor isolado não rompe o piso de 20% em vulnerabilidade extrema, é preciso combinar especialista + laboratórios + recomposição de leitura e matemática básica na entrada do Ensino Médio.
+Também reconhecemos com rigor nossas fronteiras: trata-se de um corte transversal de 2024 agregado na escola pela LGPD (o que torna nossas estimativas conservadoras) e abrimos caminhos futuros via Sala Segura do INEP (SEDAP), observação de PCK em aula e avaliação do PIBID.
+
+[DEFESA / BANCA]
+- Viabilidade orçamentária (Pergunta 10): EC 108/2020 elevou a complementação da União no FUNDEB de 10% para 23%, criando o VAAR (Valor Aluno Ano Resultado). Reprogramar condicionalidades do VAAR para AFD G1 não cria despesa primária extra e ainda economiza custos de repetência/evasão (TDI pesa −0,080 p.p.).
+- Novo Ensino Médio (Pergunta 7): fragmentação em itinerários formativos tende a agravar a polivalência improvisada (AFD G3) se não houver proteção à alocação no Grupo 1.
+  </aside>
+</section>
+
+<!-- ==================== SLIDE 15: FECHAMENTO ESCURO ==================== -->
+<section class="slide dark" style="align-items: center; justify-content: center; text-align: center; padding: 60px 84px;">
+  <div style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #9AA5B4; margin-bottom: 24px;">
+    CONCLUSÃO FINAL · DEFESA DE TCC · IFUSP / USP
+  </div>
+  <h2 style="font-family: 'Merriweather', Georgia, serif; font-size: 43px; font-weight: 900; line-height: 1.22; color: #FFFFFF; max-width: 960px; margin-bottom: 24px;">
+    Diploma genérico não ensina Física — e o físico licenciado não vence o efeito-piso sozinho.
+  </h2>
+  <p style="font-size: 20.5px; color: #CBD2D9; line-height: 1.5; max-width: 820px; margin-bottom: 40px;">
+    Garantir cidadania científica na escola pública exige trocar a ilusão do DSU por professores habilitados em Física, apoiados por condições materiais e base cognitiva dignas.
+  </p>
+  <div class="color-bars" style="justify-content: center; margin-bottom: 34px;">
+    <span style="background: #E05A2B; width: 58px;"></span>
+    <span style="background: #3B72F0; width: 58px;"></span>
+    <span style="background: #8B5CF6; width: 58px;"></span>
+    <span style="background: #22B561; width: 58px;"></span>
+  </div>
+  <div style="font-size: 15.5px; color: #E2E8F0; font-weight: 600; margin-bottom: 6px;">
+    Obrigado! À disposição da banca examinadora.
+  </div>
+  <div style="font-size: 13.5px; color: #9AA5B4;">
+    Caetano Passos de Alencar Filho · Orientador: Prof. Livre-Docente Nilberto Heder Medina · São Paulo, 2026
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[ROTEIRO DE FALA]
+Para encerrar com a mensagem central desta pesquisa: ter um diploma universitário qualquer na sala de aula não ensina Física — e colocar um físico licenciado sozinho em uma escola sem base material e cognitiva não basta para vencer o efeito-piso de 20%. Garantir cidadania científica na escola pública exige as duas mãos: formação específica no Grupo 1 e condições dignas de ensino. Muito obrigado ao Prof. Nilberto pela orientação, e fico à inteira disposição da banca para arguição!
+
+[DEFESA / BANCA]
+- Os próximos 5 slides (A1 a A5) estão prontos logo após este fechamento como suporte visual caso a banca peça equações formais, funil amostral, tabelas completas de regressão, sensibilidade ou itens da TRI.
+  </aside>
+</section>
+
+<!-- ==================== APÊNDICE A1: EQUAÇÕES & BLINDAGEM ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--slate);">
+      <span class="ed-dot" style="background: var(--slate);"></span>
+      <span>APÊNDICE DE BANCA · A1 · ESPECIFICAÇÃO E IDENTIFICAÇÃO</span>
+    </div>
+    <h2 class="ed-title">Especificação formal dos modelos, diagnóstico VIF e blindagem econométrica</h2>
+  </div>
+  <div class="split split-50" style="align-items: center;">
+    <div class="ed-card" style="display: flex; flex-direction: column; gap: 20px; padding: 24px 24px;">
+      <div>
+        <div style="font-size: 12px; font-weight: 800; color: var(--slate); text-transform: uppercase; letter-spacing: 0.7px;">1. OLS Hierárquico (M3) &amp; Espelho (M3E) — N = 22.776</div>
+        <div class="eq-box">
+          Y<sub>im</sub> = &beta;<sub>0</sub> + &beta;<sub>1</sub>&thinsp;AFD<sup>(10)</sup><sub>im</sub> + <strong>X</strong><sub>im</sub>&Gamma; + &Sigma;<sub>u=1..27</sub> &delta;<sub>u</sub>&thinsp;UF<sub>u,im</sub> + &epsilon;<sub>im</sub>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 12px; font-weight: 800; color: var(--slate); text-transform: uppercase; letter-spacing: 0.7px;">2. Moderação Multiplicativa Centralizada — N = 16.133</div>
+        <div class="eq-box">
+          Y<sub>im</sub> = &beta;<sub>0</sub> + &beta;<sub>1</sub>&thinsp;AFD<sub>c</sub> + &beta;<sub>2</sub>&thinsp;INSE<sub>c</sub> + &beta;<sub>3</sub>(AFD<sub>c</sub> &times; INSE<sub>c</sub>) + <strong>X</strong>&Gamma; + UF + &epsilon;<br>
+          <span style="color: var(--text-muted); font-family: 'Inter', sans-serif; font-size: 12.5px;">Derivada marginal: &part;Y / &part;AFD<sub>c</sub> = &beta;<sub>1</sub> + &beta;<sub>3</sub>&thinsp;&middot;&thinsp;INSE<sub>c</sub></span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 12px; font-weight: 800; color: var(--slate); text-transform: uppercase; letter-spacing: 0.7px;">3. Primeiras Diferenças Intraescola — N = 22.776</div>
+        <div class="eq-box">
+          &Delta;<sub>Fís&minus;Quím,i</sub> = Y<sub>Fís,i</sub> &minus; Y<sub>Quím,i</sub> = &alpha; + &beta;<sub>1</sub>&thinsp;AFD_G3<sub>i</sub> + <strong>X</strong><sub>i</sub>&Gamma; + UF + &epsilon;<sub>i</sub>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-stack" style="gap: 16px; justify-content: center;">
+      <div class="ed-card" style="padding: 18px 22px;">
+        <div style="font-size: 13px; font-weight: 800; color: var(--slate-dark); margin-bottom: 6px; text-transform: uppercase;">Ausência de Multicolinearidade (Todos VIF &lt; 1,50)</div>
+        <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.48;">
+          <strong>AFD G3:</strong> 1,07 &nbsp;&middot;&nbsp; <strong>DSU:</strong> 1,04 &nbsp;&middot;&nbsp; <strong>Abstenção:</strong> 1,18 &nbsp;&middot;&nbsp; <strong>ATU:</strong> 1,38 &nbsp;&middot;&nbsp; <strong>TDI:</strong> 1,48.<br>
+          Na moderação centralizada: <strong>AFD_G3_c:</strong> 1,03 &nbsp;&middot;&nbsp; <strong>INSE_c:</strong> 1,32 &nbsp;&middot;&nbsp; <strong>Interação:</strong> 1,03.
+        </p>
+      </div>
+      <div class="ed-card" style="padding: 18px 22px;">
+        <div style="font-size: 13px; font-weight: 800; color: var(--slate-dark); margin-bottom: 6px; text-transform: uppercase;">Por que OLS + 4.960 Clusters e não HLM?</div>
+        <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.48;">
+          Modelos hierárquicos (HLM) exigem ortogonalidade estrita dos efeitos aleatórios (<em>E</em>[&mu;<sub>m</sub>|X]=0). Efeitos fixos de 27 UFs com erros robustos clusterizados por município garantem consistência sob dependência espacial arbitrária (Angrist &amp; Pischke, 2009).
+        </p>
+      </div>
+      <div class="ed-card" style="padding: 18px 22px;">
+        <div style="font-size: 13px; font-weight: 800; color: var(--slate-dark); margin-bottom: 6px; text-transform: uppercase;">Agregação Escolar (LGPD) = Viés de Atenuação</div>
+        <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.48;">
+          Sem ID de turma por sigilo da LGPD, a exposição individual é medida pela média escolar (erro clássico de medida), que empurra |&beta;| assintoticamente para zero — nossas estimativas são <strong>conservadoras</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Material Suplementar de Arguição</span>
+    <span>APÊNDICE A1</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[USO NA ARGUIÇÃO]
+Responder perguntas sobre especificação matemática (Perguntas 1, 3, 8 e 11 do guia):
+- Mostrar as três equações formais exatamente como constam no Capítulo 3 da monografia.
+- Destacar que todos os VIFs são menores que 1,50 (bem abaixo do limite de 5,0).
+- Explicar por que OLS com Efeitos Fixos de UF e cluster municipal é preferível a HLM quando E[μ_m|X] != 0.
+- Explicar que o erro clássico de medida pela agregação por escola (LGPD) gera viés de atenuação (attenuation bias), logo o efeito real professor-aluno é ainda maior em módulo.
+  </aside>
+</section>
+
+<!-- ==================== APÊNDICE A2: DADOS, AFD E ITEM 61076 ==================== -->
+<section class="slide">
+  <div class="ed-header">
+    <div class="ed-kicker" style="color: var(--slate);">
+      <span class="ed-dot" style="background: var(--slate);"></span>
+      <span>APÊNDICE DE BANCA · A2 · DADOS, AUDITORIA AFD E PSICOMETRIA</span>
+    </div>
+    <h2 class="ed-title">Funil censitário, taxonomia oficial do AFD e expurgo do Item 61076</h2>
+  </div>
+  <div class="split split-50" style="align-items: center;">
+    <div class="kpi-stack" style="gap: 18px;">
+      <div class="ed-card" style="padding: 20px 22px;">
+        <div style="font-size: 13px; font-weight: 800; color: var(--slate); text-transform: uppercase; margin-bottom: 8px;">Funil Amostral Encadeado</div>
+        <div style="font-size: 14px; color: var(--text-body); line-height: 1.6;">
+          1. <strong>Universo Bruto:</strong> 29.400 escolas (&gt; 1,5M concluintes no ENEM 2024)<br>
+          2. <strong>Representativa:</strong> <strong>22.999</strong> escolas (&ge; 10 presentes nos 2 dias; 1.167.051 alunos)<br>
+          3. <strong>Econométrica Completa:</strong> <strong>22.776</strong> escolas (vetor integral em 4.960 municípios)<br>
+          4. <strong>Moderação Pública:</strong> <strong>16.133</strong> escolas (Estadual, Federal, Municipal c/ INSE)<br>
+          5. <strong>Sensibilidade Estrita:</strong> <strong>10.020</strong> escolas públicas (&ge; 30 presentes no Dia 2)
+        </div>
+      </div>
+
+      <div class="ed-card" style="padding: 20px 22px;">
+        <div style="font-size: 13px; font-weight: 800; color: var(--slate); text-transform: uppercase; margin-bottom: 8px;">Por que 16 Itens e não NU_NOTA_CN ou TRI Própria?</div>
+        <div style="font-size: 14px; color: var(--text-body); line-height: 1.52;">
+          • <code>NU_NOTA_CN</code> funde 45 questões: acertos em Biologia descritiva mascaram Física.<br>
+          • Recalibrar TRI 3PL em apenas 16 itens viola Andrade, Tavares &amp; Valle (2000), que exige 30 a 50 itens.<br>
+          • O Item <strong>61076</strong> (H6) foi <strong>anulado pelo INEP</strong> (<code>IN_ITEM_ABAN = 1</code>, <em>a</em> = 0) e expurgado conforme o gabarito oficial.
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-stack" style="gap: 18px;">
+      <div class="ed-card" style="padding: 20px 22px;">
+        <div style="font-size: 13px; font-weight: 800; color: var(--slate-dark); text-transform: uppercase; margin-bottom: 8px;">Taxonomia Oficial AFD (INEP NT 020/2014 &amp; Cine 01/2021)</div>
+        <div style="font-size: 14px; color: var(--text-body); line-height: 1.58;">
+          • <strong style="color: var(--slate-dark);">Grupo 1:</strong> Licenciatura plena (ou complementação) na mesma disciplina<br>
+          • <strong>Grupo 2:</strong> Bacharelado na disciplina, sem formação pedagógica<br>
+          • <strong style="color: var(--slate-dark);">Grupo 3:</strong> Licenciatura em área distinta (<em>out-of-field teaching</em>)<br>
+          • <strong>Grupo 4:</strong> Superior em área distinta sem licenciatura<br>
+          • <strong>Grupo 5:</strong> Sem graduação de nível superior completa
+        </div>
+      </div>
+
+      <div class="ed-card" style="padding: 20px 22px;">
+        <div style="font-size: 13px; font-weight: 800; color: var(--slate-dark); text-transform: uppercase; margin-bottom: 8px;">Auditoria do Censo &amp; Heterogeneidade do G3</div>
+        <div style="font-size: 14px; color: var(--text-body); line-height: 1.52;">
+          • <strong>Zero viés de autorrelato:</strong> o diretor informa apenas CPF e turmas; o INEP audita e classifica cruzando com o Censo da Educação Superior (MEC).<br>
+          • <strong>G3 heterogêneo (Mat vs. Bio):</strong> ambos têm DSU = 100%, mas carecem do CK sintático e do PCK específico de Física (Etkina, 2010).
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Material Suplementar de Arguição</span>
+    <span>APÊNDICE A2</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[USO NA ARGUIÇÃO]
+Responder dúvidas metodológicas sobre dados e psicometria (Perguntas 2, 4, 5 e 12):
+- Funil amostral exato de 29.400 para 22.999, 22.776, 16.133 e 10.020.
+- Detalhes da anulação oficial do Item 61076 (H6).
+- Explicação da auditoria centralizada do AFD pelo INEP (o diretor não "escolhe" Grupo 1 ou 3).
+- Por que o contraste G1 vs. G3 isola exatamente o saber disciplinar específico da Física mantendo DSU = 100%.
+  </aside>
+</section>
+
+<!-- ==================== APÊNDICE A3: TABELA OLS COMPLETA ==================== -->
+<section class="slide">
+  <div class="ed-header" style="margin-bottom: 12px;">
+    <div class="ed-kicker" style="color: var(--slate);">
+      <span class="ed-dot" style="background: var(--slate);"></span>
+      <span>APÊNDICE DE BANCA · A3 · REGRESSÕES OLS (N = 22.776) &amp; GAMES-HOWELL</span>
+    </div>
+    <h2 class="ed-title" style="font-size: 26px;">Estimativas completas dos modelos OLS (M1–M3E) e comparações entre redes</h2>
+  </div>
+  <div class="ed-body" style="justify-content: space-between;">
+    <table class="ed-table-compact">
+      <thead>
+        <tr style="border-bottom: 2px solid var(--slate);">
+          <th style="color: var(--slate); width: 28%;">Variável Explicativa</th>
+          <th style="color: var(--slate); width: 18%;">M1 (Bivariado)</th>
+          <th style="color: var(--slate); width: 18%;">M2 (+ Redes)</th>
+          <th style="color: var(--slate-dark); width: 18%;">M3 (Completo G3)</th>
+          <th style="color: var(--slate-dark); width: 18%;">M3E (Espelho G1)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Constante (&beta;<sub>0</sub>)</strong></td><td>31,167*** (0,302)</td><td>26,054*** (0,163)</td><td>14,979*** (0,781)</td><td>14,425*** (0,790)</td></tr>
+        <tr><td><strong>AFD Grupo 3 (+10 p.p.)</strong></td><td>&minus;1,137*** (0,075)</td><td>&minus;0,537*** (0,044)</td><td><strong style="color: var(--text-dark);">&minus;0,444*** (0,044)</strong></td><td>—</td></tr>
+        <tr><td><strong>AFD Grupo 1 (+10 p.p.)</strong></td><td>—</td><td>—</td><td>—</td><td><strong style="color: var(--text-dark);">+0,395*** (0,041)</strong></td></tr>
+        <tr><td>Rede Privada (Ref.: Estadual)</td><td>—</td><td>+12,249*** (0,151)</td><td>+9,813*** (0,183)</td><td>+9,883*** (0,177)</td></tr>
+        <tr><td>Rede Federal</td><td>—</td><td>+9,569*** (0,302)</td><td>+8,125*** (0,273)</td><td>+8,509*** (0,273)</td></tr>
+        <tr><td>Rede Municipal</td><td>—</td><td>+3,899*** (0,876)</td><td>+2,354*** (0,675)</td><td>+2,360*** (0,665)</td></tr>
+        <tr><td>Urbana (Ref.: Rural)</td><td>—</td><td>—</td><td>+0,731*** (0,139)</td><td>+0,742*** (0,137)</td></tr>
+        <tr><td>Distorção Idade-Série (TDI)</td><td>—</td><td>—</td><td>&minus;0,080*** (0,007)</td><td>&minus;0,080*** (0,007)</td></tr>
+        <tr><td>Alunos por Turma (ATU)</td><td>—</td><td>—</td><td>+0,074*** (0,008)</td><td>+0,076*** (0,008)</td></tr>
+        <tr><td>Docentes c/ Superior (DSU, %)</td><td>—</td><td>—</td><td>+0,097*** (0,007)</td><td>+0,062*** (0,006)</td></tr>
+        <tr><td>Abstenção Dia 2 (%)</td><td>—</td><td>—</td><td>&minus;0,058*** (0,003)</td><td>&minus;0,058*** (0,003)</td></tr>
+        <tr><td><strong>Observações / R<sup>2</sup> Ajustado</strong></td><td>22.776 / <strong>0,048</strong></td><td>22.776 / <strong>0,557</strong></td><td>22.776 / <strong>0,668</strong></td><td>22.776 / <strong>0,667</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px;">
+      <div class="ed-card" style="padding: 12px 14px; font-size: 12.5px; line-height: 1.4;">
+        <strong style="color: var(--slate-dark);">Games-Howell (Welch F = 5.999,2***):</strong> Priv–Est <strong>+12,42</strong> | Fed–Est <strong>+10,41</strong> | Mun–Est <strong>+3,83</strong> | Fed–Priv <strong>&minus;2,01</strong> p.p. (todos <em>p</em> &lt; 0,001).
+      </div>
+      <div class="ed-card" style="padding: 12px 14px; font-size: 12.5px; line-height: 1.4;">
+        <strong style="color: var(--slate-dark);">Sinal de ATU (+0,074***):</strong> Artefato socioespacial — turmas maiores ocorrem em escolas urbanas centrais equipadas; pequenas em unidades rurais.
+      </div>
+      <div class="ed-card" style="padding: 12px 14px; font-size: 12.5px; line-height: 1.4;">
+        <strong style="color: var(--slate-dark);">Correlações bivariadas c/ Física:</strong> INSE <strong>+0,64</strong> | AFD G1 <strong>+0,23</strong> | AFD G3 <strong>&minus;0,22</strong> | DSU <strong>+0,12</strong>. M3 e M3E são modelos espelho alternativos.
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Erros-padrão clusterizados em 4.960 municípios entre parênteses; 27 Efeitos Fixos de UF em M3/M3E (*** p &lt; 0,001)</span>
+    <span>APÊNDICE A3</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[USO NA ARGUIÇÃO]
+Tabela completa da monografia (Tabela 4.3 + Tabela 4.2 + Figura 4.3) para responder qualquer dúvida sobre covariáveis específicas:
+- TDI (−0,080***) é a maior penalidade padronizada (−0,98 d.p.), pois repetência desestrutura aprendizagem cumulativa em Física.
+- Abstenção (−0,058***) controla viés de seleção positiva.
+- ATU positivo (+0,074***) reflete porte de escolas urbanas centrais vs. rurais.
+- M3 e M3E são regressões separadas (não se somam); mostram a simetria exata entre penalidade de G3 (−0,444) e ganho de G1 (+0,395).
+  </aside>
+</section>
+
+<!-- ==================== APÊNDICE A4: TABELA MODERAÇÃO & SENSIBILIDADE ==================== -->
+<section class="slide">
+  <div class="ed-header" style="margin-bottom: 16px;">
+    <div class="ed-kicker" style="color: var(--slate);">
+      <span class="ed-dot" style="background: var(--slate);"></span>
+      <span>APÊNDICE DE BANCA · A4 · MODERAÇÃO INSE &amp; SENSIBILIDADE</span>
+    </div>
+    <h2 class="ed-title" style="font-size: 26px;">Tabela completa de moderação (N = 16.133) e teste de sensibilidade (&ge; 30 alunos)</h2>
+  </div>
+  <div class="ed-body" style="justify-content: center; gap: 22px;">
+    <table class="ed-table">
+      <thead>
+        <tr style="border-bottom: 2px solid var(--slate);">
+          <th style="color: var(--slate); width: 32%;">Termo Centralizado</th>
+          <th style="color: var(--slate-dark); width: 17%;">Moderação G3</th>
+          <th style="color: var(--slate-dark); width: 17%;">Espelho G1</th>
+          <th style="color: var(--slate-dark); width: 17%;">Sensib. G3 (&ge;30)</th>
+          <th style="color: var(--slate-dark); width: 17%;">Sensib. G1 (&ge;30)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AFD Grupo 3 Centralizado (AFD_G3<sub>c</sub>)</strong></td>
+          <td>&minus;0,166*** (0,024)</td><td>—</td><td>&minus;0,160*** (0,030)</td><td>—</td>
+        </tr>
+        <tr>
+          <td><strong>AFD Grupo 1 Centralizado (AFD_G1<sub>c</sub>)</strong></td>
+          <td>—</td><td>+0,127*** (0,023)</td><td>—</td><td>+0,108*** (0,030)</td>
+        </tr>
+        <tr>
+          <td><strong>INSE Centralizado (INSE<sub>c</sub>)</strong></td>
+          <td>+4,977*** (0,139)</td><td>+5,037*** (0,139)</td><td>+5,074*** (0,163)</td><td>+5,142*** (0,164)</td>
+        </tr>
+        <tr>
+          <td><strong>Interação AFD_G3<sub>c</sub> &times; INSE<sub>c</sub></strong></td>
+          <td><strong style="color: var(--text-dark);">&minus;0,362*** (0,040)</strong></td><td>—</td><td><strong style="color: var(--text-dark);">&minus;0,436*** (0,047)</strong></td><td>—</td>
+        </tr>
+        <tr>
+          <td><strong>Interação AFD_G1<sub>c</sub> &times; INSE<sub>c</sub></strong></td>
+          <td>—</td><td><strong style="color: var(--text-dark);">+0,329*** (0,039)</strong></td><td>—</td><td><strong style="color: var(--text-dark);">+0,368*** (0,046)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Escolas (N) / R<sup>2</sup> Ajustado</strong></td>
+          <td>16.133 / <strong>0,556</strong></td><td>16.133 / <strong>0,555</strong></td><td>10.020 / <strong>0,679</strong></td><td>10.020 / <strong>0,678</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="split split-50" style="flex: none; align-items: stretch;">
+      <div class="ed-card" style="padding: 18px 22px;">
+        <div style="font-size: 12.5px; font-weight: 800; color: var(--slate-dark); text-transform: uppercase; margin-bottom: 6px;">Por que centralizar na média? (Aiken &amp; West, 1991)</div>
+        <p style="font-size: 14px; color: var(--text-body); line-height: 1.48;">
+          Transformação linear invariante: mantém <strong>&beta;&#770;<sub>3</sub></strong> e <strong>R<sup>2</sup><sub>adj</sub></strong> matematicamente idênticos, elimina multicolinearidade artificial com o termo produto (VIF &le; 1,32) e faz &beta;<sub>1</sub> medir o efeito direto na média pública (INSE = 4,90).
+        </p>
+      </div>
+      <div class="ed-card" style="padding: 18px 22px;">
+        <div style="font-size: 12.5px; font-weight: 800; color: var(--slate-dark); text-transform: uppercase; margin-bottom: 6px;">Derivada Marginal Condicional (&part;Y / &part;G3 por +10 p.p.)</div>
+        <p style="font-size: 14px; color: var(--text-body); line-height: 1.48;">
+          <strong>INSE II</strong> (3,85): +0,21 p.p. (piso) &nbsp;&rarr;&nbsp; <strong>INSE IV</strong> (4,77): &minus;0,12 p.p.<br>
+          <strong>INSE V</strong> (5,24): &minus;0,29 p.p. &nbsp;&rarr;&nbsp; <strong>INSE VI</strong> (5,65): &minus;0,44 p.p.<br>
+          <strong>INSE VII</strong> (6,16): <strong style="color: var(--text-dark);">&minus;0,63 p.p.</strong> (equivale a &minus;6,3 p.p. em 0&rarr;100%).
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Modelos restritos ao setor público com controles completos, 27 UFs e clusters municipais (*** p &lt; 0,001)</span>
+    <span>APÊNDICE A4</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[USO NA ARGUIÇÃO]
+Suporte técnico completo da Tabela 4.4 da monografia e da Pergunta 11 do guia:
+- Em escolas >= 30 alunos (N = 10.020), o R² ajustado salta para 0,679 e a interação negativa aprofunda-se para −0,436 (p = 8,60e-21), provando que o bloqueio estrutural não é artefato de escolas pequenas.
+- A derivada marginal explícita mostra exatamente quando a curva cruza o zero e atinge −0,625 p.p. por +10 p.p. no INSE Nível VII.
+  </aside>
+</section>
+
+<!-- ==================== APÊNDICE A5: INTRAESCOLA, TRI E VIABILIDADE ==================== -->
+<section class="slide">
+  <div class="ed-header" style="margin-bottom: 16px;">
+    <div class="ed-kicker" style="color: var(--slate);">
+      <span class="ed-dot" style="background: var(--slate);"></span>
+      <span>APÊNDICE DE BANCA · A5 · CONTRASTE FÍS–QUÍM, TRI E VIABILIDADE FISCAL</span>
+    </div>
+    <h2 class="ed-title" style="font-size: 26px;">Especificidade Física vs. Química, catálogo TRI e viabilidade no FUNDEB-VAAR</h2>
+  </div>
+  <div class="ed-body">
+    <div class="grid-2x2">
+      <div class="ed-card" style="padding: 22px 24px;">
+        <div style="font-size: 12px; font-weight: 800; color: var(--slate-dark); text-transform: uppercase; margin-bottom: 8px;">Por que Física&minus;Química (&minus;0,107***) e não Biologia (&minus;0,035)?</div>
+        <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.5;">
+          Física e Química compartilham gramática quantitativa e modelagem analítica, fornecendo a calibração pareada ideal. Biologia tem base mais descritiva e média bem maior (intercepto &minus;2,14 p.p.). No modelo simétrico com controles cruzados, <strong>AFD G3 Física</strong> mantém <strong>&minus;0,106 p.p. (<em>p</em> = 0,008)</strong>, enquanto a inadequação em Biologia é nula (+0,062 p.p.).
+        </p>
+      </div>
+
+      <div class="ed-card" style="padding: 22px 24px;">
+        <div style="font-size: 12px; font-weight: 800; color: var(--slate-dark); text-transform: uppercase; margin-bottom: 8px;">Catálogo TRI dos 16 Itens (Tabela 4.6)</div>
+        <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.5;">
+          <strong>Acessíveis (<em>b</em> &le; 1,28):</strong> Estadual alcança 39,25% (Item 68866, <em>b</em>=0,79) e 39,02% (117837, <em>b</em>=0,38), mas fica até <strong>&minus;28,21 p.p.</strong> atrás da Privada (Item 84075: 27,50% vs. 55,71%; Federal 51,63%).<br>
+          <strong>Difíceis (<em>b</em> &gt; 1,28):</strong> Estadual colapsa em <strong>21,95%</strong> (mínimas de 10,68% no Item 76197 e 13,61% no 141594).
+        </p>
+      </div>
+
+      <div class="ed-card" style="padding: 22px 24px;">
+        <div style="font-size: 12px; font-weight: 800; color: var(--slate-dark); text-transform: uppercase; margin-bottom: 8px;">Viabilidade Fiscal no Novo FUNDEB (EC 108/2020)</div>
+        <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.5;">
+          Não exige aumentar despesa primária líquida: vincula metas de <strong>AFD Grupo 1</strong> às condicionalidades de repasse do <strong>VAAR</strong> (Valor Aluno Ano Resultado), que já redistribui bilhões anuais da complementação da União (23%). Reduz ainda o custo fiscal crônico de repetência e evasão (TDI = &minus;0,080 p.p.).
+        </p>
+      </div>
+
+      <div class="ed-card" style="padding: 22px 24px;">
+        <div style="font-size: 12px; font-weight: 800; color: var(--slate-dark); text-transform: uppercase; margin-bottom: 8px;">Generalização &amp; Impacto do Novo Ensino Médio</div>
+        <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.5;">
+          O ENEM 2024 preservou a matriz de Ciências da Natureza vigente desde 2009. Com a fragmentação em itinerários formativos e redução da formação geral básica, as redes tendem a pulverizar aulas e ampliar a alocação no <strong>AFD G3</strong> se não houver regra vinculante de especialidade.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>IFUSP · Material Suplementar de Arguição</span>
+    <span>APÊNDICE A5</span>
+  </div>
+  <aside class="speaker-notes" style="display:none;">
+[USO NA ARGUIÇÃO]
+Cobre as Perguntas 6, 7, 9 e 10 do guia de preparação para a banca:
+- Assimetria Física-Química vs. Física-Biologia.
+- Códigos exatos dos itens da TRI da Tabela 4.6 (117837, 84075, 68866, 76197, 141594).
+- Mecanismo financeiro real do VAAR/FUNDEB (EC 108/2020) sem utopia fiscal.
+- Conexão com o Novo Ensino Médio (Leis 13.415/2017 e 14.945/2024).
+  </aside>
+</section>
+
+</body>
+</html>
