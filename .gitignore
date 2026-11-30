@@ -19,19 +19,18 @@ wheels/
 .vscode/
 .idea/
 
-# Bases de dados brutas (2.2 GB), rascunhos e Parquets processados
+# Bases de dados brutas (2.2 GB) e intermediárias
 data/raw/*
 !data/raw/.gitkeep
 data/Outros/
-data/processed/
 
-# Caso deseje versionar apenas as 4 bases analíticas finais (~7.7 MB),
-# descomente as linhas abaixo e troque "data/processed/" por "data/processed/*":
-# !data/processed/indicadores/
-# data/processed/indicadores/*
-# !data/processed/indicadores/indicadores_ensino_medio_2024.parquet
-# !data/processed/enem/
-# data/processed/enem/*
-# !data/processed/enem/itens_cn_2024.parquet
-# !data/processed/enem/enem_escolas_2024.parquet
-# !data/processed/enem/enem_itens_desempenho_2024.parquet
+# Versionar apenas as 4 bases analíticas finais (~7.4 MB) em data/processed/
+data/processed/*
+!data/processed/indicadores/
+data/processed/indicadores/*
+!data/processed/indicadores/indicadores_ensino_medio_2024.parquet
+!data/processed/enem/
+data/processed/enem/*
+!data/processed/enem/itens_cn_2024.parquet
+!data/processed/enem/enem_escolas_2024.parquet
+!data/processed/enem/enem_itens_desempenho_2024.parquet

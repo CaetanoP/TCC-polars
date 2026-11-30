@@ -4,38 +4,18 @@ Este projeto utiliza **Polars** para processamento de alto desempenho na anális
 
 ---
 
-## 📁 Estrutura de Diretórios
+## 📁 Estrutura do Repositório
 
 ```text
 ├── data/
-│   ├── raw/
-│   │   ├── microdados_enem_2024/       # Microdados oficiais do ENEM 2024 (CSV)
-│   │   │   ├── ITENS_PROVA_2024.csv    # Questões, gabaritos e parâmetros TRI
-│   │   │   ├── PARTICIPANTES_2024.csv  # Dados demográficos e socioeconômicos (~441 MB)
-│   │   │   └── RESULTADOS_2024.csv     # Notas por área, respostas e escola (~1.6 GB)
-│   │   ├── Provas/                     # Classificação disciplinar por cor de prova (.xlsx)
-│   │   │   ├── Amarela2024.xlsx
-│   │   │   ├── Azul2024.xlsx
-│   │   │   └── Verde2024.xlsx
-│   │   ├── raw_afd_2024.xlsx           # Adequação da Formação Docente bruta
-│   │   ├── raw_atu_2024.xlsx           # Média de Alunos por Turma bruta
-│   │   ├── raw_dsu_2024.xlsx           # % Docentes com Curso Superior bruta
-│   │   ├── raw_tdi_2024.xlsx           # Taxa de Distorção Idade-Série bruta
-│   │   ├── INSE_2023_escolas.xlsx      # Nível Socioeconômico das escolas (SAEB/INEP)
-│   │   └── Adequacao2024.xlsx          # Taxa de inadequação em Física/Quím/Bio por UF
-│   └── processed/
+│   ├── raw/                                # Não versionado (2,2 GB) — ver seção de origem dos dados abaixo
+│   └── processed/                          # Bases analíticas finais (~7,4 MB) prontas para análise
 │       ├── indicadores/
-│       │   ├── data_afd.parquet
-│       │   ├── data_atu.parquet
-│       │   ├── data_dsu.parquet
-│       │   ├── data_tdi.parquet
-│       │   ├── data_inse.parquet
-│       │   ├── data_adequacao_uf.parquet
-│       │   └── indicadores_ensino_medio_2024.parquet   # ⭐ Base escolar consolidada
+│       │   └── indicadores_ensino_medio_2024.parquet   # Base escolar consolidada (AFD, DSU, ATU, TDI, INSE)
 │       └── enem/
-│           ├── itens_cn_2024.parquet                   # ⭐ Catálogo CN (Física/Quím/Bio + TRI)
-│           ├── enem_escolas_2024.parquet               # ⭐ Desempenho por escola + Física
-│           └── enem_itens_desempenho_2024.parquet      # ⭐ Acertos e distratores (A-E) por item
+│           ├── itens_cn_2024.parquet                   # Catálogo CN (Física/Quím/Bio + parâmetros TRI)
+│           ├── enem_escolas_2024.parquet               # Desempenho por escola + Física/Quím/Bio
+│           └── enem_itens_desempenho_2024.parquet      # Acertos e distratores (A–E) por item
 ├── src/
 │   ├── 00_exploracao_brutos.ipynb          # Prévia das planilhas e CSVs brutos
 │   ├── 01_ingestao_indicadores.ipynb       # Conversão Excel -> Parquet dos indicadores
@@ -46,18 +26,32 @@ Este projeto utiliza **Polars** para processamento de alto desempenho na anális
 │   ├── 06_analise_exploratoria_redes.ipynb # Etapa 1: Perfil AFD/DSU, efeito-piso, Welch e correlações
 │   ├── 07_regressao_multivariada_redes.ipynb # Etapa 2: Regressões MQO entre redes, VIF e forest plot
 │   ├── 08_moderacao_inse_rede_publica.ipynb # Etapa 3: Moderação AFD x INSE e efeitos marginais
-│   └── 09_especificidade_fisica_itens.ipynb # Etapa 4: Diferença pareada intraescola e itens TRI
+│   ├── 09_especificidade_fisica_itens.ipynb # Etapa 4: Diferença pareada intraescola e itens TRI
+│   └── gerar_figuras_cientificas.py        # Geração padronizada das figuras
 ├── results/
-│   ├── figuras/                            # Gráficos em 300 DPI (fig01 a fig08 .png)
-│   └── tabelas/                            # Tabelas estatísticas (tab01 a tab06 .csv)
-├── PROCESSED_DATA_EXPLANATION.txt
+│   ├── figuras/                            # Gráficos em PDF vetorial e PNG (fig01 a fig08)
+│   └── tabelas/                            # Tabelas estatísticas em CSV (tab01 a tab06)
+├── PROCESSED_DATA_EXPLANATION.txt          # Documentação detalhada das colunas e chaves de junção
 ├── pyproject.toml
 └── README.md
 ```
 
 ---
 
+## 🌐 Origem dos Dados Brutos (INEP)
+
+Os microdados brutos somam **2,2 GB** (ultrapassando o limite de 100 MB por arquivo do GitHub) e, por isso, não são versionados neste repositório. Todos os arquivos originais são públicos e podem ser baixados diretamente no portal do INEP:
+
+- **Indicadores Educacionais (Censo Escolar 2024 — AFD, ATU, DSU, TDI — e INSE 2023/SAEB):**
+  https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais
+- **Microdados do ENEM 2024 (`RESULTADOS_2024.csv`, `ITENS_PROVA_2024.csv`, `PARTICIPANTES_2024.csv`):**
+  https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem
+
+---
+
 ## 📊 Bases Analíticas Processadas (`data/processed/`)
+
+As quatro bases consolidadas em formato Apache Parquet já estão incluídas no repositório para reprodutibilidade imediata das análises:
 
 | Base Parquet | Granularidade | O que contém? |
 | :--- | :--- | :--- |
@@ -68,7 +62,9 @@ Este projeto utiliza **Polars** para processamento de alto desempenho na anális
 
 ---
 
-## 🚀 Ordem de Execução dos Notebooks (`src/`)
+## 🚀 Como Executar
 
-1. **Engenharia e Preparação de Dados:** `01` → `02` → `03` → `04` → `05` (o notebook `00` é apenas para exploração inicial dos arquivos brutos).
-2. **Análise Estatística e Econométrica do TCC:** `06` → `07` → `08` → `09` (geram automaticamente todas as figuras e tabelas em `results/`).
+1. **Rodar as análises e regressões diretamente (recomendado):**
+   Como os arquivos finais de `data/processed/` já estão no repositório, basta executar os notebooks **`05` → `06` → `07` → `08` → `09`** em `src/` para reproduzir todas as tabelas e figuras em `results/`.
+2. **Rodar o pipeline completo do zero:**
+   Após baixar os microdados e planilhas nos links do INEP acima e colocá-los em `data/raw/`, execute os notebooks **`01` → `02` → `03` → `04`** e, em seguida, **`05` → `06` → `07` → `08` → `09`**.
