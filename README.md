@@ -9,7 +9,8 @@ Este projeto utiliza **Polars** para processamento de alto desempenho na anális
 ```text
 ├── data/
 │   ├── raw/                                # Não versionado (2,2 GB) — ver seção de origem dos dados abaixo
-│   └── processed/                          # Bases analíticas finais (~7,4 MB) prontas para análise
+│   └── processed/                          # Bases analíticas finais (~10,7 MB) prontas para análise
+│       ├── base_escolas_2024.parquet                   # Base consolidada (22.999 escolas: Indicadores + ENEM)
 │       ├── indicadores/
 │       │   └── indicadores_ensino_medio_2024.parquet   # Base escolar consolidada (AFD, DSU, ATU, TDI, INSE)
 │       └── enem/
