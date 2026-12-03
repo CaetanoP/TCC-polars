@@ -196,9 +196,16 @@ fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(9.8, 4.1), sharey=True, grids
 for r in ["Estadual", "Municipal", "Federal"]:
     sub = pub_disp.filter(pl.col("NO_DEPENDENCIA") == r)
     ax1.scatter(sub["MEDIA_INSE"], sub["PCT_ACERTO_FISICA"], s=8, alpha=0.28, color=CORES_REDE[r], edgecolors="none", label=r, rasterized=True)
-xg = np.linspace(pub_disp["MEDIA_INSE"].min(), pub_disp["MEDIA_INSE"].max(), 100)
-ax1.plot(xg, np.polyval(np.polyfit(pub_disp["MEDIA_INSE"].to_numpy(), pub_disp["PCT_ACERTO_FISICA"].to_numpy(), 2), xg),
-         color=TEXT_DARK, lw=2.0, label="Ajuste quadrático")
+_x_in = pub_disp["MEDIA_INSE"].to_numpy(); _y_in = pub_disp["PCT_ACERTO_FISICA"].to_numpy()
+_bx, _bmu, _blo, _bhi = [], [], [], []
+for _a in np.arange(3.25, 6.51, 0.25):  # médias por faixa de 0,25 de INSE com pelo menos 20 escolas
+    _m = (_x_in >= _a) & (_x_in < _a + 0.25)
+    if _m.sum() < 20:
+        continue
+    _s = _y_in[_m]; _se = _s.std(ddof=1) / np.sqrt(_m.sum())
+    _bx.append(_x_in[_m].mean()); _bmu.append(_s.mean()); _blo.append(_s.mean() - 1.96 * _se); _bhi.append(_s.mean() + 1.96 * _se)
+ax1.fill_between(_bx, _blo, _bhi, color=TEXT_DARK, alpha=0.18, lw=0)
+ax1.plot(_bx, _bmu, color=TEXT_DARK, lw=2.0, marker="o", ms=3.2, label="Média por faixa de INSE (IC 95%)")
 ax1.text(0.04, 0.95, "r = +0,62 | ρ = +0,65", transform=ax1.transAxes, va="top", fontsize=9.2, fontweight="bold",
          bbox=dict(boxstyle="round,pad=0.22", facecolor=BG_SLIDE, edgecolor=GRID_COLOR, alpha=0.95))
 ax1.set_title("(a) INSE (Públicas)", fontsize=11.0)
