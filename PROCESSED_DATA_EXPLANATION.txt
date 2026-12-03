@@ -1,34 +1,36 @@
 ================================================================================
 RELATÓRIO EXPLICATIVO DOS DADOS PROCESSADOS (data/processed/)
-Projeto: TCC Polars - Ensino de Física no ENEM 2024 e Indicadores INEP
-Data: Outubro/2026
+Projeto: TCC Polars - Formação Docente, INSE e Desempenho em Física no ENEM 2024
 ================================================================================
 
 1. VISÃO GERAL DA ARQUITETURA DE DADOS PROCESSADOS
 --------------------------------------------------------------------------------
 A pasta `data/processed/` está organizada em dois domínios temáticos, sem arquivos
-duplicados, gerados pelos notebooks numerados em `src/` (`01` a `04`):
+duplicados, gerados pelos notebooks numerados em `src/` (`01` a `05`):
 
-A) data/processed/indicadores/ (Censo Escolar 2024, SAEB/INSE e Adequação UF)
+A) data/processed/indicadores/ (Censo Escolar 2024 e SAEB/INSE 2023)
    - data_afd.parquet                         (176.267 linhas x 44 cols)
    - data_atu.parquet                         (172.871 linhas x 31 cols)
    - data_dsu.parquet                         (178.997 linhas x 19 cols)
    - data_tdi.parquet                         (127.929 linhas x 26 cols)
    - data_inse.parquet                        ( 69.756 linhas x 22 cols)
-   - data_adequacao_uf.parquet                (     29 linhas x  4 cols)
-   - indicadores_ensino_medio_2024.parquet    (176.267 linhas x 41 cols) -> MESTRE
+   - indicadores_ensino_medio_2024.parquet    (176.267 linhas x 38 cols) -> MESTRE
 
 B) data/processed/enem/ (Microdados ENEM 2024 + Classificação de Física/Quím/Bio)
    - itens_cn_2024.parquet                    (  1.350 linhas x 19 cols) -> CATÁLOGO
    - enem_escolas_2024.parquet                ( 29.400 linhas x 45 cols) -> MESTRE
    - enem_itens_desempenho_2024.parquet       (  4.320 linhas x 28 cols) -> ITENS
 
+C) Base Consolidada Final (data/processed/)
+   - base_escolas_2024.parquet                ( 22.999 linhas x 82 cols)
+   - base_escolas_2024.csv                    ( 22.999 linhas x 82 cols)
+
 
 2. DETALHAMENTO DAS BASES ANALÍTICAS PRINCIPAIS
 --------------------------------------------------------------------------------
 
 --------------------------------------------------------------------------------
-2.1 indicadores/indicadores_ensino_medio_2024.parquet (176.267 escolas, 41 cols)
+2.1 indicadores/indicadores_ensino_medio_2024.parquet (176.267 escolas, 38 cols)
 --------------------------------------------------------------------------------
 Unifica todas as variáveis de contexto escolar do Ensino Médio por `CO_ENTIDADE`:
 - Cadastro e Geografia (9 colunas):
@@ -36,28 +38,30 @@ Unifica todas as variáveis de contexto escolar do Ensino Médio por `CO_ENTIDAD
   `CO_ENTIDADE`, `NO_ENTIDADE`, `NO_CATEGORIA` (Urbana/Rural),
   `NO_DEPENDENCIA` (Federal, Estadual, Municipal, Privada).
 - AFD - Adequação da Formação Docente no Ensino Médio (5 colunas):
-  `AFD_MED_CAT_1` (% de docentes com licenciatura na disciplina que lecionam)
-  até `AFD_MED_CAT_5` (% sem curso superior).
+  `AFD_MED_CAT_1` (% agregado de docências com licenciatura na disciplina lecionada,
+  considerando todas as disciplinas do Ensino Médio da escola) até `AFD_MED_CAT_5`
+  (% sem curso superior). Nota: os microdados públicos do AFD por escola do INEP
+  não fornecem desagregação disciplinar específica para Física.
 - ATU - Média de Alunos por Turma no Ensino Médio (4 colunas):
   `ATU_MED_TOTAL`, `ATU_MED_1ANO`, `ATU_MED_2ANO`, `ATU_MED_3ANO`.
 - DSU - Docentes com Curso Superior no Ensino Médio (1 coluna):
   `DSU_MED_DOC_SUPERIOR`.
 - TDI - Taxa de Distorção Idade-Série no Ensino Médio (4 colunas):
   `TDI_MED_TOTAL`, `TDI_MED_1ANO`, `TDI_MED_2ANO`, `TDI_MED_3ANO`.
-- INSE - Nível Socioeconômico da Escola (15 colunas):
+- INSE - Nível Socioeconômico da Escola (15 colunas, apenas redes públicas):
   `NU_ANO_SAEB`, `TP_TIPO_REDE`, `TP_LOCALIZACAO`, `TP_CAPITAL` (1=Capital,
   2=Interior), `QTD_ALUNOS_INSE`, `MEDIA_INSE`, `INSE_CLASSIFICACAO` e os
   percentuais por estrato socioeconômico `PC_NIVEL_1` a `PC_NIVEL_8`.
-- Adequação Disciplinar por UF (3 colunas):
-  `TX_INADEQUACAO_FISICA`, `TX_INADEQUACAO_QUIMICA`, `TX_INADEQUACAO_BIOLOGIA`.
 
 --------------------------------------------------------------------------------
 2.2 enem/itens_cn_2024.parquet (1.350 linhas, 19 cols)
 --------------------------------------------------------------------------------
 Catálogo completo das questões de Ciências da Natureza em todos os cadernos de
 prova do ENEM 2024:
-- Cruza as planilhas de provas (`Amarela`, `Azul`, `Verde`) com `ITENS_PROVA_2024.csv`
-  pelo identificador único `CO_ITEM`, propagando as flags `IN_FISICA` (17 itens),
+- Cruza os gabaritos classificados dos cadernos `Amarela2024.xlsx`,
+  `Azul2024.xlsx` e `Verde2024.xlsx` com `ITENS_PROVA_2024.csv` pelo
+  identificador único `CO_ITEM` (auditado com 0 conflitos entre cadernos),
+  propagando as flags `IN_FISICA` (17 itens, sendo 1 anulado: `CO_ITEM 61076`),
   `IN_BIOLOGIA` (18 itens) e `IN_QUIMICA` (10 itens) também para o caderno
   `Cinza` (1422) e provas adaptadas.
 - Preserva os parâmetros da TRI (`NU_PARAM_A` discriminação, `NU_PARAM_B`
@@ -67,7 +71,8 @@ prova do ENEM 2024:
 --------------------------------------------------------------------------------
 2.3 enem/enem_escolas_2024.parquet (29.400 escolas, 45 cols)
 --------------------------------------------------------------------------------
-Agregação de `RESULTADOS_2024.csv` por escola (`CO_ESCOLA`):
+Agregação de `RESULTADOS_2024.csv` por escola (`CO_ESCOLA` não nulo — exclui
+egressos e treineiros que não possuem vínculo escolar nos microdados):
 - Participação e Abstenção:
   `QTD_INSCRITOS_ESCOLA`, `QTD_PRESENTES_DIA1`, `QTD_PRESENTES_DIA2`,
   `QTD_PRESENTES_AMBOS`, `TX_ABSTENCAO_DIA2` e `IN_MIN_10_ALUNOS`.
@@ -91,8 +96,12 @@ Unidade Federativa (`SG_UF_ESC`) e Dependência Administrativa (`TP_DEPENDENCIA_
   alternativas nas questões de Física.
 
 
-3. COMO CRUZAR AS BASES NOS ESTUDOS DO TCC
+3. FUNIL AMOSTRAL E JUNÇÃO DAS BASES
 --------------------------------------------------------------------------------
-Para análises no nível da escola (25.144 escolas pareadas entre Censo e ENEM):
-  indicadores.join(enem_escolas, left_on="CO_ENTIDADE", right_on="CO_ESCOLA")
+1) Inscritos ENEM 2024: 4.332.944 -> com CO_ESCOLA: 1.565.797 (29.400 escolas).
+2) Pareamento Censo x ENEM: 25.144 escolas.
+3) Amostra representativa (IN_MIN_10_ALUNOS): 22.999 escolas (1.167.051 presentes Dia 2).
+4) Amostra econométrica sem INSE (todas as redes): 22.776 escolas (5.171 municípios).
+5) Amostra principal com INSE (redes públicas): 16.133 escolas (5.145 municípios).
+6) Amostra de sensibilidade (>= 30 presentes Dia 2, públicas): 10.020 escolas.
 ================================================================================

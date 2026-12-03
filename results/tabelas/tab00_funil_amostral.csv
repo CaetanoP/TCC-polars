@@ -1,0 +1,10 @@
+ETAPA,ESCOLAS,ESTUDANTES,MUNICIPIOS,CRITERIO_EXCLUSAO
+1. Total de inscritos no ENEM 2024,,4332944,,Inclui egressos (1.846.311). concluintes (1.617.602). treineiros (844.259) e outros (24.772)
+2. Presentes em ao menos um dia do ENEM 2024,,3182843,,Presentes no Dia 2 (CN e MT): 3.004.981
+3. Inscritos vinculados a escola (CO_ESCOLA não nulo),29400,1565797,,Exclui egressos e treineiros sem código de escola nos microdados do INEP
+4. Presentes em CN (Dia 2) vinculados a escola,29400,1197586,,Presentes nos dois dias com escola: 1.193.432
+5. Escolas pareadas ENEM x Censo Escolar 2024,25144,1181141,5413,Descarta 4.256 escolas sem correspondência no AFD do Ensino Médio
+6. Amostra Institucional Representativa (>= 10 presentes nos 2 dias),22999,1167051,5172,Exclui escolas com < 10 participantes presentes para estabilidade das médias
+7. Amostra Econométrica sem INSE (Todas as redes),22776,1156355,5171,"Exclui 223 escolas com nulidade em TDI, ATU, DSU ou AFD"
+8. Amostra Principal com INSE (Redes Públicas),16133,906878,5145,Exclui rede privada (sem INSE no SAEB) e públicas sem INSE válido
+9. Amostra de Sensibilidade (Públicas >= 30 presentes no Dia 2),10020,792453,3474,Teste de robustez contra viés de pequeno porte escolar

@@ -20,18 +20,19 @@ Este projeto utiliza **Polars** para processamento de alto desempenho na anális
 ├── src/
 │   ├── 00_exploracao_brutos.ipynb          # Prévia das planilhas e CSVs brutos
 │   ├── 01_ingestao_indicadores.ipynb       # Conversão Excel -> Parquet dos indicadores
-│   ├── 02_consolidacao_indicadores.ipynb   # Seleção do Ensino Médio + INSE + Adequação UF
-│   ├── 03_catalogo_itens_cn.ipynb          # Classificação de Física/Quím/Bio via CO_ITEM
+│   ├── 02_consolidacao_indicadores.ipynb   # Seleção do Ensino Médio + INSE (sem variáveis estaduais artificiais)
+│   ├── 03_catalogo_itens_cn.ipynb          # Classificação de Física/Quím/Bio via CO_ITEM (0 conflitos)
 │   ├── 04_agregacao_enem_escolas.ipynb     # Agregação do ENEM por escola e por questão
-│   ├── 05_inspecao_processados.ipynb       # Validação das bases e cruzamento Escola x ENEM
-│   ├── 06_analise_exploratoria_redes.ipynb # Etapa 1: Perfil AFD/DSU, efeito-piso, Welch e correlações
-│   ├── 07_regressao_multivariada_redes.ipynb # Etapa 2: Regressões MQO entre redes, VIF e forest plot
-│   ├── 08_moderacao_inse_rede_publica.ipynb # Etapa 3: Moderação AFD x INSE e efeitos marginais
-│   ├── 09_especificidade_fisica_itens.ipynb # Etapa 4: Diferença pareada intraescola e itens TRI
-│   └── gerar_figuras_cientificas.py        # Geração padronizada das figuras
+│   ├── 05_inspecao_processados.ipynb       # Validação das bases, funil amostral e cruzamento Escola x ENEM
+│   ├── 06_analise_exploratoria_redes.ipynb # Etapa 1: Perfil AFD/DSU, efeito-piso, dispersões INSE/AFD e correlações
+│   ├── 07_regressao_multivariada_redes.ipynb # Etapa 2: Regressões MQO progressivas (com e sem INSE), VIF e forest plot
+│   ├── 08_moderacao_inse_rede_publica.ipynb # Etapa 3: Moderação AFD x INSE (linear e INSE²) e sensibilidade
+│   ├── 09_especificidade_fisica_itens.ipynb # Etapa 4: Falsificação entre áreas, TRI e análise de distratores A–E
+│   ├── auditar_consistencia_tcc.py         # Auditoria automatizada CSV <-> LaTeX
+│   └── gerar_figuras_cientificas.py        # Geração padronizada das 10 figuras científicas
 ├── results/
-│   ├── figuras/                            # Gráficos em PDF vetorial e PNG (fig01 a fig08)
-│   └── tabelas/                            # Tabelas estatísticas em CSV (tab01 a tab06)
+│   ├── figuras/                            # Gráficos em PDF vetorial e PNG (fig01 a fig09 + fig03b)
+│   └── tabelas/                            # Tabelas estatísticas em CSV (tab00 a tab07)
 ├── PROCESSED_DATA_EXPLANATION.txt          # Documentação detalhada das colunas e chaves de junção
 ├── pyproject.toml
 └── README.md
@@ -56,7 +57,7 @@ As quatro bases consolidadas em formato Apache Parquet já estão incluídas no 
 
 | Base Parquet | Granularidade | O que contém? |
 | :--- | :--- | :--- |
-| **`indicadores/indicadores_ensino_medio_2024.parquet`** | Por Escola (`CO_ENTIDADE`) | Indicadores do Ensino Médio: `AFD` (Grupos 1 a 5), `ATU` (alunos/turma), `DSU` (% superior), `TDI` (distorção idade-série), `INSE` (`MEDIA_INSE`, níveis 1 a 8, `TP_CAPITAL`) e inadequação estadual em Física/Química/Biologia. |
+| **`indicadores/indicadores_ensino_medio_2024.parquet`** | Por Escola (`CO_ENTIDADE`) | Indicadores do Ensino Médio: `AFD` agregado da escola (Grupos 1 a 5), `ATU` (alunos/turma), `DSU` (% superior), `TDI` (distorção idade-série) e `INSE` (`MEDIA_INSE`, níveis 1 a 8, `TP_CAPITAL` — redes públicas). |
 | **`enem/itens_cn_2024.parquet`** | Por Caderno e Posição (`CO_PROVA`, `CO_POSICAO`) | Os 45 itens de Ciências da Natureza classificados em **Física (17 itens)**, **Biologia (18 itens)** e **Química (10 itens)** propagados via `CO_ITEM` para todos os cadernos (`Azul`, `Amarela`, `Verde`, `Cinza`, etc.), com parâmetros TRI (`NU_PARAM_A`, `B`, `C`) e habilidade (`CO_HABILIDADE`). |
 | **`enem/enem_escolas_2024.parquet`** | Por Escola (`CO_ESCOLA`) | Presença/abstenção no 1º e 2º dia, **média e percentual de acertos separados em Física, Química e Biologia**, e médias/medianas/desvios-padrão das notas TRI (`CN`, `MT`, `CH`, `LC`, `REDACAO` e `COMP1..5`). |
 | **`enem/enem_itens_desempenho_2024.parquet`** | Por Questão × UF × Rede (`CO_ITEM`, `SG_UF_ESC`, `TP_DEPENDENCIA_ADM_ESC`) | Total de respostas, taxa de acerto e percentual de marcação de cada alternativa (`PCT_A` a `PCT_E`, branco e dupla marcação) para análise psicométrica e de distratores/concepções alternativas em Física. |
